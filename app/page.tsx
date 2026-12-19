@@ -65,7 +65,7 @@ export default function Page() {
               </div>
               <div className="item rise" style={{ ['--d' as string]: '240ms' }}>
                 <h3 className="t-h3"><span className="num">{s.readSeconds} s</span> to read all {s.adsRead}</h3>
-                <p>Fireworks Nexus picked an open model for each ad, six at a time. Five of the readings were checked against answers worked out by hand; the rest were spot-checked.</p>
+                <p>Fireworks Nexus picked an open model for each ad, six at a time. Five of the readings were checked against answers written out before the reader existed. Most of the rest were not checked one by one.</p>
               </div>
             </div>
           </div>

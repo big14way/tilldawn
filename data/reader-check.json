@@ -1,6 +1,6 @@
 {
- "what": "The five ads the reader was checked against before it was used on the 70. The answers were worked out by hand from the ads before any model saw them. The sellers' text is left out; only the expected figures and what the reader returned are here.",
- "collected": "Five public Jiji.ng solar package ads, read by hand on 17 Dec 2026",
+ "what": "The five ads the reader was checked against before it was used on the 70. The answers were written out from the ad text before the reader existed, by the builder's AI coding assistant and separately from the Nexus reader. The sellers' text is left out; only the expected figures and what the reader returned are here.",
+ "collected": "Five public Jiji.ng solar package ads, read on 17 Dec 2026",
  "passRule": "All 5 inverter ratings and battery capacities right (or marked missing where the ad omits them), panel totals right, at least 90% of listed appliances found, and all 4 flags raised.",
  "result": {
   "specsRight": "15 of 15",
