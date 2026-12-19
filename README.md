@@ -19,8 +19,8 @@ On the live site, nothing to install:
 1. Open https://tilldawn.vercel.app and scroll to **Your quote, checked.** Before you paste anything it shows an example night: the chart goes dark at 3 a.m. and the headline reads "Off at 3 a.m."
 2. Click **An example quote**. In a few seconds you should see which model read it and at what speed, the flags (six 450 W panels make 2,700 W but the text says 3 kW; the battery is given in amp-hours with no voltage), and the verdict "Can't tell", because the battery size cannot be worked out from the text.
 3. Click **The builder's own wall**. You should see 4.2 kVA, 2.56 kWh lithium and one flag: the panel wattage is missing.
-4. Under **Your own house**, type `2 fans all night, small freezer, TV till 11, 5 bulbs` and click **Run my house on it**. The chart and the time the power goes off change, and the list under it shows the cheapest of the 70 real ads that would last the night with those appliances.
-5. Scroll to **Read a dozen of them again, live** and click **Read 12 ads now**. Twelve rows appear in about 6 to 10 seconds, each with the model that served it, its speed, and the verdict.
+4. Under **Your own house**, type `1 hp air conditioner from 10pm to 5am, 2 fans all night, TV till 11, 5 bulbs` and click **Run my house on it**. The headline changes to about "Off at 11:15 p.m.", the chart goes dark from then, and the list under it shows the cheapest of the 70 real ads that would last the night with those appliances.
+5. Scroll to **Read a dozen of them again, live** and click **Read 12 ads now**. Twelve rows appear in about 5 to 10 seconds, each with the model that served it, its speed, and the verdict.
 
 On your own machine, without a key (Node 24 or newer, no install step):
 
@@ -34,8 +34,17 @@ Optional, with a Nexus API key:
 ```sh
 pnpm install
 cp .env.example .env    # put the key in FIREWORKS_API_KEY
-pnpm dev                # http://localhost:4317
+pnpm dev                # http://localhost:4317 (if that port is taken: pnpm exec next dev -p 4400)
 ```
+
+To repeat the 70-ad measurement, collect the ads first; their text is not in this repo:
+
+```sh
+python3 scripts/collect_ads.py                 # about 3 minutes, writes dev/ads-raw.json
+node --env-file=.env scripts/measure.ts        # reads them through Nexus, writes data/market.json
+```
+
+Jiji's listings change daily, so a new run reads a different set of ads and its counts will differ from the table below.
 
 ## What 70 public ads say (19 Dec 2026)
 
@@ -51,12 +60,15 @@ pnpm dev                # http://localhost:4317
 | of those, it lasts the night | 7 |
 | Have at least one flag (missing figure, wrong unit, or two values for the same thing) | 51 |
 
+The 21 packages that go off before dawn are priced from ₦706,800 to ₦21.5 million, with a median of ₦2.85 million. That is the money a buyer puts down for "24 hours light" that the package's own figures do not support.
+
 The links, the specs the model extracted, the flags and each verdict are in [`data/market.json`](data/market.json). The sellers' own text is not in this repo.
 
 How to read these numbers:
 
 - The verdicts rest on the assumptions in `core/loads.ts` and `DEFAULTS` in `core/sim.ts`, which lean towards the seller: an unstated count is 1, an air conditioner of unstated size is 1 hp and runs four hours of the night, a freezer draws 60 W on average, and daytime appliances run one at a time around midday.
-- Five ads were checked against an answer key worked out by hand: all 15 specs, 41 appliances and 4 flags came back right, twice. The other 65 readings were spot-checked, not all verified. The answer key quotes the sellers' text, so it is not in this repo.
+- Five ads were checked against an answer key worked out by hand before any model saw them: all 15 specs, 41 appliances and 4 flags came back right, twice. The expected answers and what the reader returned are in [`data/reader-check.json`](data/reader-check.json), without the sellers' text. The other 65 readings were spot-checked, not all verified.
+- In `data/market.json`, `collectedOn` is the day the ad text was collected (18 Dec); the model read all 70 on 19 Dec.
 - Model replies vary a little between runs, so the flag counts move by a few from run to run.
 
 ## One real system: the builder's own
@@ -69,7 +81,7 @@ I have a 4.2 kVA SAKO inverter and one 25.6 V, 100 Ah lithium battery (2.56 kWh)
 |---|---|---|
 | 70 ads read in 31 s, six requests at a time | My laptop against the Nexus API, 19 Dec 2026 | `data/market.json` (`summary`, and `model` and `ms` on each ad) |
 | Models that served the reads: `deepseek-v4p1-flash-1214-ultrafast`, `glm-5p3`, `glm-5p3-flash` | Chosen by Nexus `auto`; the code never names a model | `core/nexus.ts`; the model name is shown on the page after every read |
-| Reader correct on 5 hand-checked ads | My laptop, twice | Counts above; the answer key is private because it quotes sellers |
+| Reader correct on 5 hand-checked ads | My laptop, twice | `data/reader-check.json` (expected answers and the reader's output; sellers' text left out) |
 | Simulator, appliance table, readers | Anywhere, no key | `npm test` (38 tests; reader tests use canned replies) |
 | Pasted text and household description read live | Vercel, production | Steps 2 to 4 above |
 | Twelve ads read live with a timer | Vercel, production | Step 5 above; 5.6 s when I ran it on 19 Dec |
@@ -96,7 +108,7 @@ I have a 4.2 kVA SAKO inverter and one 25.6 V, 100 Ah lithium battery (2.56 kWh)
 | "Disclose material AI assistance." | "Disclosures" below. |
 | "Public GitHub repository." | This repo, MIT licence. |
 | "Show a real run, save the evidence, and distinguish measured results from estimates." | `data/market.json` is the saved run. Measured: read times, models, flags. Estimated: every running time, from the assumptions named above. |
-| User value (40%): a clear user, a quantified benefit, assumptions made clear | 21 of 28 judgeable ads would leave the buyer in the dark before 6 a.m.; the 70 packages are priced from ₦250,000 to ₦38 million. |
+| User value (40%): a clear user, a quantified benefit, assumptions made clear | 21 of 28 judgeable ads would leave the buyer in the dark before 6 a.m.; those 21 cost a median of ₦2.85 million. Checking a quote takes a few seconds and costs the buyer nothing. |
 | Technical execution (30%): works end to end, awareness of failure cases | Reader output is re-checked in code; unknown appliances are listed, not guessed; an empty model reply and a blocked fetch each give a plain message instead of a wrong answer. |
 | Documentation (5%): set up and reproduce | "Try it"; `.env.example`; Node 24 or newer; pnpm for the web app. |
 

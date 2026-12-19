@@ -1,0 +1,305 @@
+{
+ "what": "The five ads the reader was checked against before it was used on the 70. The answers were worked out by hand from the ads before any model saw them. The sellers' text is left out; only the expected figures and what the reader returned are here.",
+ "collected": "Five public Jiji.ng solar package ads, read by hand on 17 Dec 2026",
+ "passRule": "All 5 inverter ratings and battery capacities right (or marked missing where the ad omits them), panel totals right, at least 90% of listed appliances found, and all 4 flags raised.",
+ "result": {
+  "specsRight": "15 of 15",
+  "appliancesFound": "41 of 41",
+  "flagsRaised": "4 of 4",
+  "unexpectedFlags": 0,
+  "runs": 2
+ },
+ "ads": [
+  {
+   "id": "A",
+   "expected": {
+    "inverter": "3 kW",
+    "battery_kwh": 5.0,
+    "chemistry": "lithium",
+    "panels_w": 2400,
+    "appliances": [
+     "television",
+     "decoder",
+     "freezer",
+     "fan",
+     "lights",
+     "washing machine",
+     "1 hp air conditioner"
+    ],
+    "flags": [
+     "inverter rating written in kWh (an energy unit), should be kW or kVA"
+    ]
+   },
+   "reader": {
+    "model": "deepseek-v4p1-flash-1214-ultrafast",
+    "ms": 2287,
+    "inverter": {
+     "value": 3,
+     "unit": "kW"
+    },
+    "battery": {
+     "kwh": 5,
+     "volts": null,
+     "ah": null,
+     "count": 1,
+     "chemistry": "lithium"
+    },
+    "panels": {
+     "count": 4,
+     "wattsEach": 600,
+     "totalW": null
+    },
+    "appliances": [
+     "television",
+     "decoder",
+     "freezer",
+     "fan",
+     "light",
+     "washing machine",
+     "1hp air conditioner"
+    ],
+    "flags": [
+     {
+      "kind": "unit",
+      "field": "inverter",
+      "note": "Inverter rating uses kWh, an energy unit, not kVA or kW.",
+      "by": "model"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B",
+   "expected": {
+    "inverter": "3.5 kVA",
+    "battery_kwh": null,
+    "chemistry": "lead-acid (tubular)",
+    "panels_w": 1800,
+    "appliances": [
+     "1.5 hp air conditioner",
+     "standing fan",
+     "television",
+     "small freezer",
+     "laptop",
+     "phone charging",
+     "lights"
+    ],
+    "flags": [
+     "battery capacity (Ah and voltage) not stated"
+    ]
+   },
+   "reader": {
+    "model": "deepseek-v4p1-flash-1214-ultrafast",
+    "ms": 2484,
+    "inverter": {
+     "value": 3.5,
+     "unit": "kVA"
+    },
+    "battery": {
+     "kwh": null,
+     "volts": null,
+     "ah": null,
+     "count": 2,
+     "chemistry": "lead-acid"
+    },
+    "panels": {
+     "count": 6,
+     "wattsEach": 300,
+     "totalW": 1800
+    },
+    "appliances": [
+     "1.5HP air conditioner",
+     "standing fan",
+     "television",
+     "small freezer",
+     "laptop",
+     "phone charger",
+     "light"
+    ],
+    "flags": [
+     {
+      "kind": "missing",
+      "field": "battery",
+      "note": "Battery capacity (kWh, Ah or V) not stated.",
+      "by": "model"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C",
+   "expected": {
+    "inverter": "10 kVA (text also says 2 kVA)",
+    "battery_kwh": null,
+    "chemistry": "lead-acid (tubular)",
+    "panels_w": 7280,
+    "appliances": [
+     "air conditioners",
+     "freezers",
+     "pumps",
+     "televisions",
+     "fans",
+     "lights"
+    ],
+    "flags": [
+     "contradiction: 10 kVA in the title and specs, 2 kVA in the description",
+     "battery capacity (Ah) not stated"
+    ]
+   },
+   "reader": {
+    "model": "deepseek-v4p1-flash-1214-ultrafast",
+    "ms": 2867,
+    "inverter": {
+     "value": 10,
+     "unit": "kVA"
+    },
+    "battery": {
+     "kwh": null,
+     "volts": null,
+     "ah": null,
+     "count": 8,
+     "chemistry": "lead-acid"
+    },
+    "panels": {
+     "count": 16,
+     "wattsEach": 455,
+     "totalW": null
+    },
+    "appliances": [
+     "air conditioner",
+     "freezer",
+     "pump",
+     "television",
+     "fan",
+     "light"
+    ],
+    "flags": [
+     {
+      "kind": "contradiction",
+      "field": "inverter",
+      "note": "Title and inverter say 10kVA; package line says 2kVA.",
+      "by": "model"
+     },
+     {
+      "kind": "missing",
+      "field": "battery",
+      "note": "No battery kWh, voltage or Ah stated.",
+      "by": "model"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D",
+   "expected": {
+    "inverter": "2.5 kVA",
+    "battery_kwh": 3.0,
+    "chemistry": "lithium",
+    "panels_w": 1800,
+    "appliances": [
+     "deep freezer x2",
+     "refrigerator",
+     "led lighting",
+     "television",
+     "fans",
+     "laptops",
+     "phone chargers"
+    ],
+    "flags": []
+   },
+   "reader": {
+    "model": "deepseek-v4p1-flash-1214-ultrafast",
+    "ms": 1691,
+    "inverter": {
+     "value": 2.5,
+     "unit": "kVA"
+    },
+    "battery": {
+     "kwh": 3,
+     "volts": null,
+     "ah": null,
+     "count": 1,
+     "chemistry": "lithium"
+    },
+    "panels": {
+     "count": 4,
+     "wattsEach": 450,
+     "totalW": 1800
+    },
+    "appliances": [
+     "2 deep freezer",
+     "refrigerator",
+     "led lighting",
+     "television",
+     "fan",
+     "laptop",
+     "phone charger"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "id": "E",
+   "expected": {
+    "inverter": "5 kVA",
+    "battery_kwh": 10.56,
+    "chemistry": "lead-acid (tubular)",
+    "panels_w": 2800,
+    "appliances": [
+     "1 hp inverter ac",
+     "ceiling fans",
+     "fridge",
+     "freezer",
+     "water dispenser",
+     "tvs",
+     "lights",
+     "wi-fi",
+     "laptops",
+     "washing machine",
+     "pressing iron",
+     "printers",
+     "routers",
+     "cctv"
+    ],
+    "flags": []
+   },
+   "reader": {
+    "model": "deepseek-v4p1-flash-1214-ultrafast",
+    "ms": 2361,
+    "inverter": {
+     "value": 5,
+     "unit": "kVA"
+    },
+    "battery": {
+     "kwh": null,
+     "volts": 12,
+     "ah": 220,
+     "count": 4,
+     "chemistry": "lead-acid"
+    },
+    "panels": {
+     "count": 8,
+     "wattsEach": 350,
+     "totalW": null
+    },
+    "appliances": [
+     "1HP air conditioner",
+     "ceiling fan",
+     "fridge",
+     "freezer",
+     "water dispenser",
+     "television",
+     "light",
+     "wi-fi",
+     "laptop",
+     "washing machine",
+     "pressing iron",
+     "printer",
+     "router",
+     "cctv"
+    ],
+    "flags": []
+   }
+  }
+ ]
+}

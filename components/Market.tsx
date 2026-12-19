@@ -153,7 +153,7 @@ export function Market() {
       )}
 
       <div className="bar" style={{ marginTop: live ? '2.4em' : '2em' }}>
-        <div className="t-label">The {s.adsRead} ads, read on {market.ads[0]?.readOn ? '19 December 2026' : ''}</div>
+        <div className="t-label">The {s.adsRead} ads, read on 19 December 2026</div>
         <div className="tabs" role="tablist">
           {([['off', `Off before dawn (${s.offBeforeDawn})`], ['lasts', `Last the night (${s.couldBeJudged - s.offBeforeDawn})`], ['nobattery', `No battery size (${s.batteryCapacityNotStated})`], ['all', `All (${s.adsRead})`]] as [Tab, string][]).map(([k, label]) => (
             <button key={k} role="tab" aria-selected={tab === k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => { setTab(k); setMore(false); }}>{label}</button>

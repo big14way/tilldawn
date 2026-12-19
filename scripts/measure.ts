@@ -77,7 +77,7 @@ const rows = reads
       url,
       place: ad.place,
       priceNgn: Number(ad.price_ngn) || null,
-      readOn: ad.read_on,
+      collectedOn: ad.read_on,
       model: call.model,
       ms: call.ms,
       inverter: { value: reading.inverter.value, unit: reading.inverter.unit, kw: system.inverterKw },

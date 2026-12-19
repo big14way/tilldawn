@@ -5,7 +5,7 @@ export interface MarketAd {
   url: string;
   place: string | null;
   priceNgn: number | null;
-  readOn: string;
+  collectedOn: string;
   model: string;
   ms: number;
   inverter: { value: number | null; unit: string | null; kw: number | null };
