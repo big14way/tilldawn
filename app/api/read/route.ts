@@ -2,6 +2,7 @@ import { judgeReading } from '@/core/judge.ts';
 import { readAd } from '@/core/read.ts';
 import { fetchAd, isJijiAdUrl } from '@/lib/jiji.ts';
 import { allow, apiKey } from '@/lib/limit.ts';
+import { isReaderError } from '@/lib/reader.ts';
 import { storedRead, STORED_ON } from '@/lib/stored.ts';
 
 export const runtime = 'nodejs';
@@ -39,6 +40,12 @@ export async function POST(request: Request) {
       throw err;
     }
   } catch (err) {
+    if (isReaderError(err)) {
+      return Response.json(
+        { error: 'The reader cannot be reached right now. Links to the 70 listed ads still work from saved readings; pasted text needs the reader, so please try again later.' },
+        { status: 502 },
+      );
+    }
     return Response.json({ error: (err as Error).message }, { status: 502 });
   }
 }

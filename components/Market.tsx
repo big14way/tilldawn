@@ -98,6 +98,7 @@ export function Market() {
 
   const liveOk = (live ?? []).filter((r) => !r.error);
   const storedCount = liveOk.filter((r) => r.storedOn).length;
+  const allStored = liveOk.length > 0 && storedCount === liveOk.length;
   const shown = more ? rows : rows.slice(0, 8);
   return (
     <section className="market" id="market">
@@ -113,7 +114,7 @@ export function Market() {
             </button>
           </p>
           {error && <p className="error" role="alert">{error}</p>}
-          {doneMs !== null && liveOk.length > 0 && (
+          {doneMs !== null && liveOk.length > 0 && storedCount === 0 && (
             <p className="t-note" style={{ margin: '0.7em 0 0', maxWidth: '36em', opacity: 0.8 }}>
               {liveOk.some((r) => r.savedOn)
                 ? `Jiji refuses requests from this server, so ${liveOk.filter((r) => r.savedOn).length} of these were read from the text collected on 18 December. Run the project on your own machine and it fetches each ad fresh.`
@@ -128,8 +129,13 @@ export function Market() {
         </div>
         {live && (
           <div style={{ textAlign: 'right' }}>
-            <div className="timer">{((doneMs ?? elapsed) / 1000).toFixed(1)} s</div>
-            <div className="t-note">{live.length} of 12 read{doneMs !== null && liveOk.length ? ` · ${liveOk.filter((r) => r.offBeforeDawn).length} go off before dawn` : ''}</div>
+            <div className="timer">{allStored ? '–' : `${((doneMs ?? elapsed) / 1000).toFixed(1)} s`}</div>
+            <div className="t-note">
+              {doneMs !== null && storedCount > 0
+                ? `${liveOk.length - storedCount} read now · ${storedCount} from 19 December`
+                : `${live.length} of 12 read`}
+              {doneMs !== null && liveOk.length ? ` · ${liveOk.filter((r) => r.offBeforeDawn).length} go off before dawn` : ''}
+            </div>
           </div>
         )}
       </div>

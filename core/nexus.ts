@@ -1,5 +1,13 @@
 // One place for calls to Fireworks Nexus: send a system prompt and a text, get the reply and what it cost in time.
 
+/** Raised when the reader cannot be reached: an HTTP error, a network error or a timeout. */
+export class ReaderError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ReaderError';
+  }
+}
+
 export interface CallInfo {
   /** The model that served the request, as the API reports it. */
   model: string;
@@ -51,12 +59,17 @@ export async function ask(system: string, user: string, opts: AskOptions): Promi
     ],
     response_format: { type: 'json_object' },
   };
-  const send = () =>
-    doFetch(url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${opts.apiKey}` },
-      body: JSON.stringify(body),
-    });
+  const send = async () => {
+    try {
+      return await doFetch(url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${opts.apiKey}` },
+        body: JSON.stringify(body),
+      });
+    } catch (err) {
+      throw new ReaderError(`The model call failed: ${(err as Error).message}`);
+    }
+  };
 
   const started = performance.now();
   let res = await send();
@@ -65,7 +78,7 @@ export async function ask(system: string, user: string, opts: AskOptions): Promi
     delete body.response_format;
     res = await send();
   }
-  if (!res.ok) throw new Error(`The model call failed with HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  if (!res.ok) throw new ReaderError(`The model call failed with HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const data = obj(await res.json());
   const ms = Math.round(performance.now() - started);
 

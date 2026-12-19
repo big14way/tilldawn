@@ -1,6 +1,7 @@
 import { readHousehold } from '@/core/household.ts';
 import { loadsFor } from '@/core/loads.ts';
 import { allow, apiKey } from '@/lib/limit.ts';
+import { isReaderError } from '@/lib/reader.ts';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -20,6 +21,9 @@ export async function POST(request: Request) {
     const { appliances, call } = await readHousehold(text.slice(0, 1500), { apiKey: apiKey() });
     return Response.json({ appliances, call, ...loadsFor(appliances) });
   } catch (err) {
+    if (isReaderError(err)) {
+      return Response.json({ error: 'The reader cannot be reached right now. Please try again later.' }, { status: 502 });
+    }
     return Response.json({ error: (err as Error).message }, { status: 502 });
   }
 }

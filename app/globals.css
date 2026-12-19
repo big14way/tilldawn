@@ -320,8 +320,8 @@ a {
   .market .tbl td[colspan] { grid-column: 1 / -1; }
   .market .tbl-live td.c-model { grid-column: 1; grid-row: 1; }
   .market .tbl-live td.c-price { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; }
-  .market .tbl-live td.c-at { grid-column: 1; grid-row: 2; }
-  .market .tbl-live td.c-speed { grid-column: 2; grid-row: 2; justify-self: end; text-align: right; }
+  .market .tbl-live td.c-at { grid-column: 1; grid-row: 2; white-space: nowrap; }
+  .market .tbl-live td.c-speed { grid-column: 2; grid-row: 2; justify-self: end; text-align: right; white-space: nowrap; }
   .market .tbl-live td.c-pkg { grid-column: 1 / -1; grid-row: 3; }
   .market .tbl-live td.c-verdict { grid-column: 1 / -1; grid-row: 4; }
   .market .tbl-live td.c-flags { grid-column: 1 / -1; grid-row: 5; }
