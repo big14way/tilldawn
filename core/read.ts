@@ -176,7 +176,7 @@ export function check(r: Reading): Flag[] {
     });
   }
   const { count, wattsEach, totalW } = r.panels;
-  if (count !== null && wattsEach !== null && totalW !== null && Math.abs(count * wattsEach - totalW) > 1) {
+  if (count !== null && wattsEach !== null && totalW !== null && Math.abs(count * wattsEach - totalW) > 1 && !has('contradiction', 'panels')) {
     flags.push({
       kind: 'contradiction',
       field: 'panels',

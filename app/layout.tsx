@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
+import { Anton, Hanken_Grotesk } from 'next/font/google';
 import './globals.css';
+
+const display = Anton({ weight: '400', subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const text = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-text', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Tilldawn: will this solar package last the night?',
@@ -9,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
       <body>{children}</body>
     </html>
   );
