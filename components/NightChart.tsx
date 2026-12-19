@@ -66,8 +66,8 @@ export function NightChart({ result }: { result: Result }) {
       {noSun && (
         <g>
           <rect x={X0 + 12 * COL} y={TOP} width={12 * COL} height={H} fill="#f8f4eb" opacity="0.5" />
-          <text x={X0 + 18 * COL} y={TOP + H / 2 - 6} textAnchor="middle" style={{ fontSize: 19, fontWeight: 650 }}>No panels in this text.</text>
-          <text x={X0 + 18 * COL} y={TOP + H / 2 + 20} textAnchor="middle" style={{ fontSize: 17 }}>Taken as refilled from the grid by 6 p.m.</text>
+          <text x={X0 + 18 * COL} y={TOP + H / 2 - 6} textAnchor="middle" style={{ fontSize: 19, fontWeight: 650 }}>No panel wattage in this text.</text>
+          <text x={X0 + 18 * COL} y={TOP + H / 2 + 20} textAnchor="middle" style={{ fontSize: 17 }}>Battery taken as full at 6 p.m.</text>
         </g>
       )}
       {/* dawn */}
