@@ -22,6 +22,7 @@ interface LiveRow {
   offAt?: string | null;
   offBeforeDawn?: boolean;
   atMs: number;
+  storedOn?: string | null;
 }
 
 const verdictPill = (verdict: string | undefined, offAt: string | null | undefined, dawn: boolean | undefined) => {
@@ -96,6 +97,7 @@ export function Market() {
   }
 
   const liveOk = (live ?? []).filter((r) => !r.error);
+  const storedCount = liveOk.filter((r) => r.storedOn).length;
   const shown = more ? rows : rows.slice(0, 8);
   return (
     <section className="market" id="market">
@@ -116,6 +118,11 @@ export function Market() {
               {liveOk.some((r) => r.savedOn)
                 ? `Jiji refuses requests from this server, so ${liveOk.filter((r) => r.savedOn).length} of these were read from the text collected on 18 December. Run the project on your own machine and it fetches each ad fresh.`
                 : 'Each ad was fetched from Jiji.ng just now, then read.'}
+            </p>
+          )}
+          {doneMs !== null && storedCount > 0 && (
+            <p className="t-note" style={{ margin: '0.7em 0 0', maxWidth: '36em', opacity: 0.8 }}>
+              {`${storedCount} of these rows show the reading Fireworks Nexus gave on 19 December because the reader could not be reached.`}
             </p>
           )}
         </div>

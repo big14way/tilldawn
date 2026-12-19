@@ -2,6 +2,7 @@ import { judgeReading } from '@/core/judge.ts';
 import { readAd } from '@/core/read.ts';
 import { fetchAd, isJijiAdUrl } from '@/lib/jiji.ts';
 import { allow, apiKey } from '@/lib/limit.ts';
+import { storedRead, STORED_ON } from '@/lib/stored.ts';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -27,8 +28,16 @@ export async function POST(request: Request) {
       text = `${ad.title}. ${ad.text}`;
       source = { url: ad.url, title: ad.title, priceNgn: ad.priceNgn, place: ad.place, savedOn: ad.savedOn ?? null };
     }
-    const { reading, flags, call } = await readAd(text.slice(0, MAX_CHARS), { apiKey: apiKey() });
-    return Response.json({ source, reading, flags, call, ...judgeReading(reading) });
+    try {
+      const { reading, flags, call } = await readAd(text.slice(0, MAX_CHARS), { apiKey: apiKey() });
+      return Response.json({ source, reading, flags, call, ...judgeReading(reading), storedOn: null });
+    } catch (err) {
+      const stored = source ? storedRead(source.url) : null;
+      if (stored) {
+        return Response.json({ source, reading: stored.reading, flags: stored.flags, call: stored.call, ...judgeReading(stored.reading), storedOn: STORED_ON });
+      }
+      throw err;
+    }
   } catch (err) {
     return Response.json({ error: (err as Error).message }, { status: 502 });
   }

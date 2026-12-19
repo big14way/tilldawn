@@ -16,6 +16,7 @@ interface ReadReply extends Judgement {
   reading: Reading;
   flags: Flag[];
   call: CallInfo;
+  storedOn?: string | null;
   error?: string;
 }
 interface HouseReply {
@@ -194,6 +195,7 @@ export function Tool() {
           <div className="t-label">{home ? 'Your house on this package' : read ? 'The appliances this ad promises, on its own battery' : 'An example night'}</div>
           <div className="meter">
             {read && <span>Ad read by {speed(read.call)} <i>on Fireworks Nexus</i></span>}
+            {read?.storedOn && <span><i>The reader could not be reached just now, so this is the reading Fireworks Nexus gave on 19 December 2026.</i></span>}
             {read?.source && <span><i>{read.source.title}, {read.source.place}{read.source.savedOn ? ' · text as collected on 18 December' : ' · fetched from Jiji.ng just now'}</i></span>}
             {home && <span>House read by {speed(home.call)}</span>}
             {!read && !home && <span><i>No model call yet. Paste an ad and Fireworks Nexus reads it.</i></span>}
