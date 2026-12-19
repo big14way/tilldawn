@@ -67,7 +67,7 @@ The links, the specs the model extracted, the flags and each verdict are in [`da
 How to read these numbers:
 
 - The verdicts rest on the assumptions in `core/loads.ts` and `DEFAULTS` in `core/sim.ts`, which lean towards the seller: an unstated count is 1, an air conditioner of unstated size is 1 hp and runs four hours of the night, a freezer draws 60 W on average, and daytime appliances run one at a time around midday.
-- Five ads were checked against an answer key written on 18 Dec, the day before the reader's first commit (19 Dec): all 15 specs, 41 appliances and 4 flags came back right, twice. The key was drawn up from the ad text by my AI coding assistant, separately from the Nexus reader. The expected answers and what the reader returned are in [`data/reader-check.json`](data/reader-check.json), without the sellers' text. Of the other 65 readings, a few were compared with the ad text the same way; most were not checked.
+- Five ads were checked against an answer key written late on 17 Dec (UTC), before the reader's first commit on 19 Dec: all 15 specs, 41 appliances and 4 flags came back right, twice. The key was drawn up from the ad text by my AI coding assistant, separately from the Nexus reader. The expected answers and what the reader returned are in [`data/reader-check.json`](data/reader-check.json), without the sellers' text. Of the other 65 readings, a few were compared with the ad text the same way; most were not checked.
 - In `data/market.json`, `collectedOn` is the day the ad text was collected (18 Dec); the model read all 70 on 19 Dec.
 - Model replies vary a little between runs, so the flag counts move by a few from run to run.
 
