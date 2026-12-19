@@ -199,7 +199,7 @@ export function simulate(system: System, loads: Load[], overrides: Partial<Assum
   if (startFull) {
     missing.push(
       system.panelsW <= 0
-        ? 'This package has no panels, so the battery is assumed to be fully charged from the grid or a generator by 6 p.m.'
+        ? 'No panel wattage is given, so no panels are counted and the battery is assumed to be fully charged from the grid or a generator by 6 p.m.'
         : 'The battery is assumed to be fully charged by 6 p.m. every day.',
     );
   } else {
