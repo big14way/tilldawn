@@ -120,7 +120,7 @@ export function Market() {
       </div>
 
       {live && live.length > 0 && (
-        <table className="tbl">
+        <div className="tblwrap"><table className="tbl">
           <thead><tr><th>At</th><th>Model</th><th className="hide-sm">Speed</th><th>Package</th><th>Night</th><th className="n">Flags</th><th className="n">Price</th></tr></thead>
           <tbody>
             {live.map((r) => (
@@ -141,7 +141,7 @@ export function Market() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
 
       <div className="bar" style={{ marginTop: live ? '2.4em' : '2em' }}>
@@ -152,7 +152,7 @@ export function Market() {
           ))}
         </div>
       </div>
-      <table className="tbl">
+      <div className="tblwrap"><table className="tbl">
         <thead><tr><th className="n" style={{ textAlign: 'left' }}>Price</th><th className="hide-sm">Place</th><th>Package, as the model read it</th><th>On its own promised appliances</th><th className="n hide-sm">Flags</th><th /></tr></thead>
         <tbody>
           {shown.map((a) => (
@@ -169,7 +169,7 @@ export function Market() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       {rows.length > 8 && (
         <p style={{ margin: '1em 0 0' }}>
           <button className="link t-cta" onClick={() => setMore(!more)}>{more ? 'Show fewer' : `Show all ${rows.length}`} <span className="arrow">{more ? '↑' : '↓'}</span></button>
