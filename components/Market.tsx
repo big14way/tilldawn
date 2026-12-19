@@ -6,6 +6,7 @@ import { market, type MarketAd } from '@/lib/market.ts';
 type Tab = 'off' | 'lasts' | 'nobattery' | 'all';
 interface LiveRow {
   url: string;
+  savedOn?: string | null;
   error?: string;
   place?: string | null;
   priceNgn?: number | null;
@@ -102,7 +103,7 @@ export function Market() {
         <div>
           <div className="t-label">Read a dozen of them again, live</div>
           <p className="t-note" style={{ margin: '0.4em 0 0', maxWidth: '36em' }}>
-            The server fetches twelve of these ads from Jiji.ng now and Fireworks Nexus reads them six at a time. Nothing is replayed.
+            Twelve of these ads go to Fireworks Nexus now, six at a time, and each row appears as its reading comes back. No reading is replayed.
           </p>
           <p style={{ margin: '0.8em 0 0' }}>
             <button className="link t-cta" onClick={readLive} disabled={running}>
@@ -110,6 +111,13 @@ export function Market() {
             </button>
           </p>
           {error && <p className="error" role="alert">{error}</p>}
+          {doneMs !== null && liveOk.length > 0 && (
+            <p className="t-note" style={{ margin: '0.7em 0 0', maxWidth: '36em', opacity: 0.8 }}>
+              {liveOk.some((r) => r.savedOn)
+                ? `Jiji refuses requests from this server, so ${liveOk.filter((r) => r.savedOn).length} of these were read from the text collected on 18 December. Run the project on your own machine and it fetches each ad fresh.`
+                : 'Each ad was fetched from Jiji.ng just now, then read.'}
+            </p>
+          )}
         </div>
         {live && (
           <div style={{ textAlign: 'right' }}>

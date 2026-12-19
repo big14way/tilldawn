@@ -12,7 +12,7 @@ import { NightChart } from './NightChart.tsx';
 import { Reveal } from './Reveal.tsx';
 
 interface ReadReply extends Judgement {
-  source: { url: string; title: string; priceNgn: number | null; place: string | null } | null;
+  source: { url: string; title: string; priceNgn: number | null; place: string | null; savedOn: string | null } | null;
   reading: Reading;
   flags: Flag[];
   call: CallInfo;
@@ -191,6 +191,7 @@ export function Tool() {
           <div className="t-label">{home ? 'Your house on this package' : read ? 'The appliances this ad promises, on its own battery' : 'An example night'}</div>
           <div className="meter">
             {read && <span>Ad read by {speed(read.call)} <i>on Fireworks Nexus</i></span>}
+            {read?.source && <span><i>{read.source.title}, {read.source.place}{read.source.savedOn ? ' · text as collected on 18 December' : ' · fetched from Jiji.ng just now'}</i></span>}
             {home && <span>House read by {speed(home.call)}</span>}
             {!read && !home && <span><i>No model call yet. Paste an ad and Fireworks Nexus reads it.</i></span>}
           </div>

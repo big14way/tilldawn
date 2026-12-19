@@ -11,7 +11,8 @@ const COUNT = 12;
 const PARALLEL = 6;
 
 /**
- * Fetches a dozen of the listed ads from Jiji.ng again, reads each one with Fireworks Nexus, and
+ * Takes a dozen of the listed ads, fetches each from Jiji.ng again (or, where Jiji refuses this server,
+ * uses the server's copy from the day they were collected), reads each one with Fireworks Nexus, and
  * streams one JSON line per ad as it finishes, so the page can show the reading happen.
  */
 export async function POST(request: Request) {
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
               send({
                 type: 'ad',
                 url,
+                savedOn: ad.savedOn ?? null,
                 place: ad.place,
                 priceNgn: ad.priceNgn,
                 model: call.model,

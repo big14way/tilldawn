@@ -21,11 +21,11 @@ export async function POST(request: Request) {
 
   try {
     let text = input;
-    let source: { url: string; title: string; priceNgn: number | null; place: string | null } | null = null;
+    let source: { url: string; title: string; priceNgn: number | null; place: string | null; savedOn: string | null } | null = null;
     if (isJijiAdUrl(input)) {
       const ad = await fetchAd(input);
       text = `${ad.title}. ${ad.text}`;
-      source = { url: ad.url, title: ad.title, priceNgn: ad.priceNgn, place: ad.place };
+      source = { url: ad.url, title: ad.title, priceNgn: ad.priceNgn, place: ad.place, savedOn: ad.savedOn ?? null };
     }
     const { reading, flags, call } = await readAd(text.slice(0, MAX_CHARS), { apiKey: apiKey() });
     return Response.json({ source, reading, flags, call, ...judgeReading(reading) });
