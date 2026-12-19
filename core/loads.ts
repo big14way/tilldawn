@@ -129,7 +129,7 @@ export function loadsFor(appliances: Appliance[]): { loads: Load[]; unknown: str
     }
     // A wattage stated for the appliance ("5 watts lighting point") replaces the table's figure.
     const stated = /([\d.]+)\s*(?:w|watts?)\b/i.exec(`${a.size ?? ''} ${name}`);
-    const watts = stated && Number(stated[1]) > 0 ? Number(stated[1]) : rule.watts;
+    const watts = given ?? (stated && Number(stated[1]) > 0 ? Number(stated[1]) : rule.watts);
     loads.push({
       name: rule.label,
       watts,

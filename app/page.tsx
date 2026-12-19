@@ -73,6 +73,27 @@ export default function Page() {
 
         <Market />
 
+        <Reveal as="section" className="split" id="wall">
+          <div className="photo"><Scene phase="dawn" lit={false} /></div>
+          <div>
+            <Letters lines={['On my', 'own wall.']} className="col" />
+            <div className="items">
+              <div className="item rise">
+                <h3 className="t-h3">2.56 kWh on the label</h3>
+                <p>I built Tilldawn, and this is my own setup: a 4.2 kVA SAKO inverter and one 25.6 V, 100 Ah lithium battery. Tilldawn read those label lines and flagged the one thing they leave out, the panel wattage.</p>
+              </div>
+              <div className="item rise" style={{ ['--d' as string]: '80ms' }}>
+                <h3 className="t-h3">Half gone by midnight</h3>
+                <p>From 8 p.m. I run 20 W bulbs and a fan in three rooms. Given that in my own words, Tilldawn puts the battery at 55% at 11 p.m. and 41% at midnight. My battery meter shows 3 bars of 6 when I switch off, between 11 and 12. Each bar is about a sixth, so that is as close as the meter can say.</p>
+              </div>
+              <div className="item rise" style={{ ['--d' as string]: '160ms' }}>
+                <h3 className="t-h3">Why I switch it off</h3>
+                <p>Left on, the same bulbs and fans would empty the battery at about 2:45 a.m. So I turn the inverter off around midnight and back on at 6. The arithmetic behind these three numbers is a test in the repository.</p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
         <Reveal as="section" className="split" id="questions">
           <div><Letters lines={['Questions.']} className="col" /></div>
           <div className="items" style={{ marginTop: 0 }}>

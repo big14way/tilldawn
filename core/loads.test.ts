@@ -63,6 +63,12 @@ test('stated hours replace the usual ones, and an off-table appliance needs a wa
   assert.deepEqual(unknown, ['aquarium']);
 });
 
+test('watts a person states for a table appliance are used', () => {
+  const { loads } = loadsFor([{ name: 'light', count: 3, size: null, watts: 20 }]);
+  assert.equal(loads[0].watts, 20);
+  assert.equal(loads[0].count, 3);
+});
+
 test('names the table does not know are returned, not guessed', () => {
   const { loads, unknown, offTable } = loadsFor([ap('fan'), ap('hair dryer salon chair')]);
   assert.deepEqual(offTable, []);
@@ -88,4 +94,23 @@ test('ad A from the gate test: 5 kWh lithium with a 1 hp air conditioner runs ou
   assert.ok(withAc.offAt !== null && (withAc.offAt >= '00:00' && withAc.offAt < '06:00'), `off at ${withAc.offAt}`);
   // Without it: 1.875 kWh at the wall, about 2.44 kWh from the battery.
   assert.equal(simulate(system, withoutAirConditioners(loads)).verdict, 'lasts');
+});
+
+test('the builder\'s own wall: bulbs and fans in three rooms from 8 p.m. on one 2.56 kWh lithium battery', () => {
+  // SAKO 4200 VA inverter (3.36 kW) and one 25.6 V 100 Ah LiFePO4 battery, full when switched on.
+  const system = { inverterKw: 3.36, batteryKwh: 2.56, chemistry: 'lithium' as const, panelsW: 0 };
+  const evening = [
+    { name: 'light', count: 1, size: null, watts: 20, from: 20, to: 0 },
+    { name: 'fan', count: 3, size: null, from: 20, to: 0 },
+  ];
+  // 5 bulbs x 20 W + 3 fans x 55 W = 265 W at the wall, 265 / 0.9 + 30 = 324 W from the battery,
+  // plus 30 W of inverter idle from 6 p.m. to 8 p.m.
+  const r = simulate(system, loadsFor(evening).loads, { startFull: true });
+  const left = (hour: number) => Math.round((r.hours.find((h) => h.hour === hour)!.batteryKwh / r.usableKwh!) * 100);
+  assert.equal(left(22), 55); // at 11 p.m.
+  assert.equal(left(23), 41); // at midnight
+  assert.equal(r.verdict, 'lasts');
+  // Left on until morning, the same load empties the battery in the small hours.
+  const allNight = evening.map((a) => ({ ...a, to: 6 }));
+  assert.equal(simulate(system, loadsFor(allNight).loads, { startFull: true }).offAt, '02:45');
 });
