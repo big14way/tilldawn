@@ -34,17 +34,25 @@ How to read these numbers:
 - `core/loads.ts`: the table that turns a promised appliance ("1.5 hp air conditioner", "small freezer") into watts, hours of use and start-up surge.
 - `scripts/measure.ts`: reads every collected ad and writes `data/market.json`.
 - `scripts/collect_ads.py`: collects the public ads.
-- Tests for the reader and the table use canned replies, so they run without a key.
+- `core/household.ts`: reads a household's own description of its appliances, Pidgin included, into the same table.
+- `app/`: the web page. Paste an ad or a Jiji.ng link, see the flags, the model that read it and its speed, and the night hour by hour; describe your own house and see the cheapest of the 70 ads that lasts for it; or have twelve ads fetched and read again while a timer runs.
+- Tests for the readers and the table use canned replies, so they run without a key.
 
 ```sh
 npm test   # needs Node 24 or newer, no install step
 node --env-file=.env scripts/measure.ts   # needs a Nexus API key in FIREWORKS_API_KEY and the collected ads
 ```
 
+```sh
+pnpm install
+cp .env.example .env   # put a Nexus API key in FIREWORKS_API_KEY
+pnpm dev               # http://localhost:4317
+```
+
 ## Not done yet
 
-- The web app.
-- Reading a household's own appliance list from free text.
+- A public deployment.
+- The demo video.
 
 ## Licence
 
