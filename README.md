@@ -4,7 +4,7 @@ Tilldawn reads a Nigerian solar installer's ad or quote, flags missing or confli
 
 - **Live:** https://tilldawn.vercel.app (no account, no wallet, no key needed)
 - **Evidence:** 70 public ads read through Fireworks Nexus in 31 seconds; of the 28 that give enough to judge, 21 go off before 6 a.m. on the appliances their own ad promises. Every reading is in [`data/market.json`](data/market.json).
-- **Demo video:** to be added before submission.
+- **Demo video:** recorded on 19 Dec 2026 with the buildathon dashboard's built-in recorder (4 min 30 s, my own voice and face beside the live site) and selected for judging there. The dashboard gives no public link to a recording, so there is none to put here.
 
 Built for the Fireworks Ultra-fast Buildathon (14–20 Dec 2026), Indie track, Nexus Auto with open-weight models only. First commit: 17 Dec 2026, 23:19 UTC.
 
@@ -94,7 +94,7 @@ I have a 4.2 kVA SAKO inverter and one 25.6 V, 100 Ah lithium battery (2.56 kWh)
 - The simulator is a model of an average night, not a guarantee. Battery age, heat, a cloudy week and how appliances are really used all move the result. The page says to treat the time as a question for the installer.
 - The appliance table is one set of typical Nigerian household figures. A buyer who states watts or hours overrides it.
 - One real system has been compared with the prediction, with a six-bar meter. No independent households have used it yet.
-- The demo video is not recorded yet.
+- The demo video exists only in the buildathon dashboard; there is no public copy. In it, the clicks and typing on the live site were played by a small script so that I could read to the camera; every result shown is the live site's own response at that moment.
 - The live site allows a limited number of reads per visitor every ten minutes.
 
 ## How this meets the brief
@@ -135,7 +135,7 @@ Without Nexus there is no reader, so there is nothing for the simulator to run. 
 
 ## Disclosures
 
-- **AI assistance and the coding agent.** Most of the code and this README were written by Claude Code, an AI coding agent, working to my direction. For most of the build week it ran on Anthropic's own model and was not connected to Nexus. On 19 Dec I connected Claude Code to Nexus with the Nexus CLI, with Nexus Auto limited to Fireworks-hosted open models (`nexus auto --providers fireworks`). Six commits were made that way on 19 Dec: `8bea63d` (tests for `lib/jiji.ts`), `efd4087` and `d14a7cd` (the "Send these questions on WhatsApp" link), `eedee1e` (the ad tables as stacked cards on phones), `fa6df52` (stored readings when the reader cannot be reached), and `e445870` (plain wording for stored rows and reader errors). Later commits made the same way: the README update that lists these, and `1966874` (a higher per-visitor read limit on the live site). Everything else in the history was written on Anthropic's model. Inside the product and in the measurement, all model work is done by Nexus, as described above.
+- **AI assistance and the coding agent.** Most of the code and this README were written by Claude Code, an AI coding agent, working to my direction. For most of the build week it ran on Anthropic's own model and was not connected to Nexus. On 19 Dec I connected Claude Code to Nexus with the Nexus CLI, with Nexus Auto limited to Fireworks-hosted open models (`nexus auto --providers fireworks`). Six commits were made that way on 19 Dec: `8bea63d` (tests for `lib/jiji.ts`), `efd4087` and `d14a7cd` (the "Send these questions on WhatsApp" link), `eedee1e` (the ad tables as stacked cards on phones), `fa6df52` (stored readings when the reader cannot be reached), and `e445870` (plain wording for stored rows and reader errors). Later commits made the same way: the README update that lists these, `1966874` (a higher per-visitor read limit on the live site), and the README notes about it and about the demo video. Everything else in the history was written on Anthropic's model. Inside the product and in the measurement, all model work is done by Nexus, as described above.
 - **Prior work.** None. Everything here was written during the build week.
 - **Data.** The 70 ads are public listings on Jiji.ng, collected on 18 Dec 2026. This repo holds links and the figures extracted from them, not the sellers' text.
 - **Design.** The page layout follows Helioworks, a free Framer template. It was rebuilt from scratch; none of the template's files, images or text are used. The house illustrations are drawn in code for this project, and the photo of the battery and inverter is my own.
