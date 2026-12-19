@@ -1,0 +1,4496 @@
+{
+ "summary": {
+  "adsRead": 70,
+  "readSeconds": 30.7,
+  "parallelRequests": 6,
+  "models": [
+   "glm-5p3",
+   "deepseek-v4p1-flash-1214-ultrafast",
+   "glm-5p3-flash"
+  ],
+  "batteryCapacityNotStated": 27,
+  "noAppliancesListed": 29,
+  "couldBeJudged": 28,
+  "offBeforeDawn": 21,
+  "overload": 0,
+  "lasts": 7,
+  "offBeforeDawnEvenWithoutAirConditioner": 6,
+  "adsWithAFlag": 51,
+  "flags": {
+   "contradiction": 6,
+   "unit": 2,
+   "missing": 47
+  }
+ },
+ "ads": [
+  {
+   "url": "https://jiji.ng/ado-ekiti/power-equipments/5kwh-4-2kva-24v-complete-setup-with-panel-accessories-p3oKyKJuvapo0OPZodH34hl.html",
+   "place": "Ado Ekiti",
+   "priceNgn": 2000000,
+   "readOn": "2026-12-18",
+   "model": "glm-5p3",
+   "ms": 4418,
+   "inverter": {
+    "value": 4.2,
+    "unit": "kVA",
+    "kw": 3.3600000000000003
+   },
+   "batteryKwh": 5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "Panel count and wattage not stated",
+     "by": "model"
+    },
+    {
+     "kind": "other",
+     "field": "battery",
+     "note": "24V written but unclear if battery or system voltage",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ajah/power-equipments/3-6kw-inverter-lithium-solar-package-kVqlAhXtpJciipxKvjxMe1XV.html",
+   "place": "Ajah",
+   "priceNgn": 1900000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 3645,
+   "inverter": {
+    "value": 3.6,
+    "unit": "kW",
+    "kw": 3.6
+   },
+   "batteryKwh": 2.5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 2200,
+   "appliances": [
+    {
+     "name": "lighting point",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "phone",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "printer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "decoder",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "basic appliance",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "basic appliance"
+   ],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "Panel count and watts per panel not stated; only total 2.2kWp given.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.23,
+    "peakWithSurgeKw": 0.23,
+    "usableKwh": 2.25,
+    "dailyNeedKwh": 1.41,
+    "dailySolarKwh": 7.43,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ajah/power-equipments/30kva-90kwh-solar-power-package-8MfU3qXrYdVn6TRQDZpZ2pZY.html",
+   "place": "Ajah",
+   "priceNgn": 35000000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1841,
+   "inverter": {
+    "value": 30,
+    "unit": "kVA",
+    "kw": 24
+   },
+   "batteryKwh": 90,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ajah/power-equipments/5kva-solar-inverter-system-syndian-C1bUYgjDKX3BWxH5r3MxaJVa.html",
+   "place": "Ajah",
+   "priceNgn": 450000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1235,
+   "inverter": {
+    "value": 5,
+    "unit": "kVA",
+    "kw": 4
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity, voltage or chemistry stated for the package.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated for the package.",
+     "by": "model"
+    },
+    {
+     "kind": "other",
+     "field": "other",
+     "note": "Message is a general advert listing products sold, not a package description.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ajah/power-equipments/complete-2-5kva-1-3kwh-lithium-battery-setup-and-installation-naeNXTzdSjaSnNtWqH5gkvrM.html",
+   "place": "Ajah",
+   "priceNgn": 1100000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1533,
+   "inverter": {
+    "value": 2.5,
+    "unit": "kVA",
+    "kw": 2
+   },
+   "batteryKwh": 1.3,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "blender",
+     "count": 1,
+     "size": "small"
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No solar panels or panel wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "01:30",
+    "offBeforeDawn": true,
+    "hoursOff": 4.75,
+    "peakLoadKw": 0.4,
+    "peakWithSurgeKw": 0.4,
+    "usableKwh": 1.17,
+    "dailyNeedKwh": 1.2,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ajah/power-equipments/complete-6-5kva-solar-inverter-system-with-5kwh-lithium-battery-nkdWcKYXRGROEe9HZgZ6Kr5z.html",
+   "place": "Ajah",
+   "priceNgn": 2500000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1180,
+   "inverter": {
+    "value": 6.5,
+    "unit": "kVA",
+    "kw": 5.2
+   },
+   "batteryKwh": 5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 3600,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ajah/power-equipments/solar-inverter-package-3kwh-lithium-battery-4-solar-panels-4WdkmXfNxi12H3O5BsquKZG4.html",
+   "place": "Ajah",
+   "priceNgn": 1600000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 3308,
+   "inverter": {
+    "value": 2.5,
+    "unit": "kVA",
+    "kw": 2
+   },
+   "batteryKwh": 3,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 1800,
+   "appliances": [
+    {
+     "name": "freezer",
+     "count": 2,
+     "size": null
+    },
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "led light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "phone charger",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "other essential household appliance",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "other essential household appliance"
+   ],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "01:15",
+    "offBeforeDawn": true,
+    "hoursOff": 6.25,
+    "peakLoadKw": 0.38,
+    "peakWithSurgeKw": 0.68,
+    "usableKwh": 2.7,
+    "dailyNeedKwh": 5.25,
+    "dailySolarKwh": 6.08,
+    "startOfNight": 0.99
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/akoko-edo/power-equipments/550watts-solar-module-mono-panels-with-5kwh-24volt-complete-setup-uVjx72tFsnrP8cCo45SlCSPU.html",
+   "place": "Akoko-Edo",
+   "priceNgn": 1615000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1940,
+   "inverter": {
+    "value": 4.2,
+    "unit": "kVA",
+    "kw": 3.3600000000000003
+   },
+   "batteryKwh": 5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 2200,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "other",
+     "field": "inverter",
+     "note": "Rating written as '4 .2kva'; read as 4.2 kVA, not 4 units.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "appliances",
+     "note": "No appliances named; only 'all ur home apperences' is claimed.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/amuwo-odofin/power-equipments/this-is-our-full-package-of-cworth-15kwh-51-2v-and-10kva-ivps-inverter-8nJUcgxmP02S5Tw6BBmN0CnB.html",
+   "place": "Amuwo-Odofin",
+   "priceNgn": 6800000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1948,
+   "inverter": {
+    "value": 10,
+    "unit": "kVA",
+    "kw": 8
+   },
+   "batteryKwh": 15,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 7200,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 3,
+     "size": "1hp"
+    },
+    {
+     "name": "fan",
+     "count": 4,
+     "size": "16′′"
+    },
+    {
+     "name": "television",
+     "count": 4,
+     "size": null
+    },
+    {
+     "name": "pumping machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "microwave",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "lighting point",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "02:45",
+    "offBeforeDawn": true,
+    "hoursOff": 3.25,
+    "peakLoadKw": 2.76,
+    "peakWithSurgeKw": 4.26,
+    "usableKwh": 13.5,
+    "dailyNeedKwh": 13.76,
+    "dailySolarKwh": 24.3,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 1,
+    "peakWithSurgeKw": 2.25,
+    "usableKwh": 13.5,
+    "dailyNeedKwh": 4.75,
+    "dailySolarKwh": 24.3,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/aniocha-north/power-equipments/10kwh-lithium-battery-and-6kva-hybrid-solar-inverter-pCtjRl8gAEIUSy9VcCkTTFwc.html",
+   "place": "Aniocha North",
+   "priceNgn": 2150000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1322,
+   "inverter": {
+    "value": 6,
+    "unit": "kVA",
+    "kw": 4.800000000000001
+   },
+   "batteryKwh": 10,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel wattage or panel count is stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/awka-south/power-equipments/3kwh-solar-energy-package-qgLTE6dJJMg7BRXbm0Yw9hJw.html",
+   "place": "Awka",
+   "priceNgn": 2500000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1949,
+   "inverter": {
+    "value": 3,
+    "unit": "kW",
+    "kw": 3
+   },
+   "batteryKwh": 5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 2400,
+   "appliances": [
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "decoder",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": "1hp"
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "unit",
+     "field": "inverter",
+     "note": "Inverter rating written in kWh instead of kVA or kW.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "00:30",
+    "offBeforeDawn": true,
+    "hoursOff": 6.25,
+    "peakLoadKw": 0.99,
+    "peakWithSurgeKw": 2.49,
+    "usableKwh": 4.5,
+    "dailyNeedKwh": 6.09,
+    "dailySolarKwh": 8.1,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.56,
+    "peakWithSurgeKw": 1.06,
+    "usableKwh": 4.5,
+    "dailyNeedKwh": 3.1,
+    "dailySolarKwh": 8.1,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/awka-south/power-equipments/5kwh-solar-energy-package-dhPAgRjFwioq92CH5hE06ZxW.html",
+   "place": "Awka",
+   "priceNgn": 3000000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2434,
+   "inverter": {
+    "value": 5,
+    "unit": "kVA",
+    "kw": 4
+   },
+   "batteryKwh": 5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 3600,
+   "appliances": [
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "decoder",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fridge",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "phone",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "sumo pump",
+     "count": 1,
+     "size": "1hp - 1.5hp"
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": "1hp"
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "00:00",
+    "offBeforeDawn": true,
+    "hoursOff": 6.75,
+    "peakLoadKw": 1.08,
+    "peakWithSurgeKw": 2.58,
+    "usableKwh": 4.5,
+    "dailyNeedKwh": 7.75,
+    "dailySolarKwh": 12.15,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.85,
+    "peakWithSurgeKw": 2.35,
+    "usableKwh": 4.5,
+    "dailyNeedKwh": 4.75,
+    "dailySolarKwh": 12.15,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/awka-south/power-equipments/7-5kva-solar-inverter-hybrid-nETJBIJRkT80ycGivaQBzRpn.html",
+   "place": "Awka",
+   "priceNgn": 620000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1064,
+   "inverter": {
+    "value": 7.5,
+    "unit": "kVA",
+    "kw": 6
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity, voltage or chemistry stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "appliances",
+     "note": "No specific appliances named; only a general invitation.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/enugu-north/power-equipments/6kw-16kwh-cworth-energy-complete-solar-setup-7qN8QK7ylWsqIN9bqjmD9VNy.html",
+   "place": "Enugu",
+   "priceNgn": 5100000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1887,
+   "inverter": {
+    "value": 6,
+    "unit": "kW",
+    "kw": 6
+   },
+   "batteryKwh": 16,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/epe/power-equipments/buy-felicity-1-5kva-solar-inverter-12v-best-price-eKouRIblDlU0kXRF51YDipWc.html",
+   "place": "Epe",
+   "priceNgn": 250000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1488,
+   "inverter": {
+    "value": 1.5,
+    "unit": "kVA",
+    "kw": 1.2000000000000002
+   },
+   "batteryKwh": null,
+   "chemistry": "lead-acid",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity (kWh or Ah) stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/gwagwalada/power-equipments/complete-1kva-inverter-solar-system-installation-5tsSvUe38urttmO1BjTkyd0E.html",
+   "place": "Gwagwalada",
+   "priceNgn": 840000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 4604,
+   "inverter": {
+    "value": 1,
+    "unit": "kVA",
+    "kw": 0.8
+   },
+   "batteryKwh": null,
+   "chemistry": "lead-acid",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "led bulb",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "phone charger",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "wi-fi router",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": "small/medium"
+    },
+    {
+     "name": "other low-power household and office appliance",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "other low-power household and office appliance"
+   ],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "other",
+     "field": "panels",
+     "note": "Two alternative panel configurations; no single count or wattage.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "1 batteries listed, but no capacity (kWh, or volts and Ah) is stated, so the running time cannot be worked out.",
+     "by": "check"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "The panel wattage is not stated.",
+     "by": "check"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.28,
+    "peakWithSurgeKw": 0.52,
+    "usableKwh": null,
+    "dailyNeedKwh": 2.73,
+    "dailySolarKwh": 0,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ibadan/power-equipments/10-kva-inverter-with-17-5kwh-lithium-battery-with-solar-panels-5HZt4VQBX6CC22iOQNTqBdfq.html",
+   "place": "Ibadan",
+   "priceNgn": 4800000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1715,
+   "inverter": {
+    "value": 10,
+    "unit": "kVA",
+    "kw": 8
+   },
+   "batteryKwh": 15,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 7200,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 4,
+     "size": "1 hp"
+    },
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "pumping machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "household appliance",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "household appliance"
+   ],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "contradiction",
+     "field": "battery",
+     "note": "Battery capacity stated as 17.5kWh in heading and 15kWh in body.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "00:30",
+    "offBeforeDawn": true,
+    "hoursOff": 6.25,
+    "peakLoadKw": 3.21,
+    "peakWithSurgeKw": 4.71,
+    "usableKwh": 13.5,
+    "dailyNeedKwh": 15.38,
+    "dailySolarKwh": 24.3,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.85,
+    "peakWithSurgeKw": 2.35,
+    "usableKwh": 13.5,
+    "dailyNeedKwh": 3.38,
+    "dailySolarKwh": 24.3,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/ibadan/power-equipments/11kva-solar-15kwh-lithium-complete-setup-installation-8ANS0uu5UiQz9XDkRDsDCpxC.html",
+   "place": "Ibadan",
+   "priceNgn": 5100000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1609,
+   "inverter": {
+    "value": 11,
+    "unit": "kVA",
+    "kw": 8.8
+   },
+   "batteryKwh": 15,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 7200,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "contradiction",
+     "field": "panels",
+     "note": "12 × 600 W = 7.2 kW, not 9.6 kW.",
+     "by": "model"
+    },
+    {
+     "kind": "contradiction",
+     "field": "panels",
+     "note": "12 panels of 600 W make 7200 W, but the text states 9600 W.",
+     "by": "check"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ibadan/power-equipments/24-7-light-5kva-inverter-lithium-panels-full-setup-aM1VdKFWzfx2hslgK8XE2g8S.html",
+   "place": "Ibadan",
+   "priceNgn": 2800000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1840,
+   "inverter": {
+    "value": 5,
+    "unit": "kVA",
+    "kw": 4
+   },
+   "batteryKwh": 5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 3600,
+   "appliances": [
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "bulb",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": "1.5HP"
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "23:30",
+    "offBeforeDawn": true,
+    "hoursOff": 7.25,
+    "peakLoadKw": 1.26,
+    "peakWithSurgeKw": 3.27,
+    "usableKwh": 4.5,
+    "dailyNeedKwh": 7.2,
+    "dailySolarKwh": 12.15,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.56,
+    "peakWithSurgeKw": 1.06,
+    "usableKwh": 4.5,
+    "dailyNeedKwh": 3.19,
+    "dailySolarKwh": 12.15,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/ibadan/power-equipments/3kva-solar-inverter-1kw-lithium-battery-4-panel-for-freezer-APR2fxvZf9HxItBhSgzdJkyu.html",
+   "place": "Ibadan",
+   "priceNgn": 1050000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 4084,
+   "inverter": {
+    "value": 3,
+    "unit": "kVA",
+    "kw": 2.4000000000000004
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 800,
+   "appliances": [
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "bulb",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "blender",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "playstation",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "playstation"
+   ],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "unit",
+     "field": "battery",
+     "note": "Battery capacity uses kW instead of kWh.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "1 batteries listed, but no capacity (kWh, or volts and Ah) is stated, so the running time cannot be worked out.",
+     "by": "check"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.46,
+    "peakWithSurgeKw": 0.76,
+    "usableKwh": null,
+    "dailyNeedKwh": 2.79,
+    "dailySolarKwh": 2.7,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ibadan/power-equipments/5kva-hybrid-inverter-8kwh-lithium-battery-3kw-solar-rQcEZmQdX7gv7oKAMlYUbhPK.html",
+   "place": "Ibadan",
+   "priceNgn": 3050000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1920,
+   "inverter": {
+    "value": 5,
+    "unit": "kVA",
+    "kw": 4
+   },
+   "batteryKwh": 8,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 3000,
+   "appliances": [
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fridge",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "computer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "water pump",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "kitchen appliance",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "kitchen appliance"
+   ],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "03:45",
+    "offBeforeDawn": true,
+    "hoursOff": 3.25,
+    "peakLoadKw": 1.02,
+    "peakWithSurgeKw": 2.52,
+    "usableKwh": 7.2,
+    "dailyNeedKwh": 8.69,
+    "dailySolarKwh": 10.13,
+    "startOfNight": 0.81
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 1,
+    "peakWithSurgeKw": 2.5,
+    "usableKwh": 7.2,
+    "dailyNeedKwh": 5.69,
+    "dailySolarKwh": 10.13,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/ibadan/power-equipments/complete-solar-package-1-5kva-inverter-lithium-battery-mppt-nffTbUP7yzK2Na8pI0E4PeMX.html",
+   "place": "Ibadan",
+   "priceNgn": 1650000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 3061,
+   "inverter": {
+    "value": 1.5,
+    "unit": "kVA",
+    "kw": 1.2000000000000002
+   },
+   "batteryKwh": 2.56,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 900,
+   "appliances": [
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "router",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "cctv camera",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "small appliance",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "small appliance"
+   ],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "contradiction",
+     "field": "battery",
+     "note": "1.28kWh vs 100Ah at 12V implies 1.2kWh.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "03:45",
+    "offBeforeDawn": true,
+    "hoursOff": 3.5,
+    "peakLoadKw": 0.25,
+    "peakWithSurgeKw": 0.25,
+    "usableKwh": 2.3,
+    "dailyNeedKwh": 2.33,
+    "dailySolarKwh": 3.04,
+    "startOfNight": 0.88
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ibadan/power-equipments/installations-of-7-5kva-inverter-plus-5000w-solar-system-bv49zXbJjF2yCDPzKsh3bKyx.html",
+   "place": "Ibadan",
+   "priceNgn": 9990000,
+   "readOn": "2026-12-18",
+   "model": "glm-5p3-flash",
+   "ms": 9778,
+   "inverter": {
+    "value": 7.5,
+    "unit": "kVA",
+    "kw": 6
+   },
+   "batteryKwh": 10,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 5000,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "appliances",
+     "note": "No appliances listed that the package powers.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ibeju/power-equipments/3-5kva-solar-powered-system-5xeBYF2FwTcvtJnvqeFN28vS.html",
+   "place": "Ibeju",
+   "priceNgn": 3500000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2078,
+   "inverter": {
+    "value": 3.5,
+    "unit": "kVA",
+    "kw": 2.8000000000000003
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": 3200,
+   "appliances": [
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "ceiling fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "sound system",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "decoder",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "pumping machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "Battery voltage not stated, so kWh capacity cannot be judged.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 1.04,
+    "peakWithSurgeKw": 2.54,
+    "usableKwh": null,
+    "dailyNeedKwh": 6.12,
+    "dailySolarKwh": 10.8,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.81,
+    "peakWithSurgeKw": 2.31,
+    "usableKwh": null,
+    "dailyNeedKwh": 3.12,
+    "dailySolarKwh": 10.8,
+    "startOfNight": null
+   }
+  },
+  {
+   "url": "https://jiji.ng/ifako-ijaiye/power-equipments/powerful-silent-felicity-3kva-solar-hybrid-inverter-wi6qEaxhoTIhzBzX9474T6yh.html",
+   "place": "Ifako-Ijaiye",
+   "priceNgn": 400000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1552,
+   "inverter": {
+    "value": 3,
+    "unit": "kVA",
+    "kw": 2.4000000000000004
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity in kWh stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or panel wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ijebu-ode/power-equipments/5-5kva-hybrid-inverter-3kwh-lithium-battery-8-solar-panels-acjFWYjmaOhBq0WITqPJged4.html",
+   "place": "Ijebu Ode",
+   "priceNgn": 1700000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1640,
+   "inverter": {
+    "value": 5.5,
+    "unit": "kVA",
+    "kw": 4.4
+   },
+   "batteryKwh": 3,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 2400,
+   "appliances": [
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "standing fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "ceiling fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "phone",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.27,
+    "peakWithSurgeKw": 0.27,
+    "usableKwh": 2.7,
+    "dailyNeedKwh": 1.9,
+    "dailySolarKwh": 8.1,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/10kva-felicity-inverter-with-lithium-batteries-and-panels-BZQEyLbJ8UWf6r3F5UmNRDkw.html",
+   "place": "Ikeja",
+   "priceNgn": 7400000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2458,
+   "inverter": {
+    "value": 10,
+    "unit": "kVA",
+    "kw": 8
+   },
+   "batteryKwh": 20,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fridge",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "deep freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "pump",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "server",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "cctv",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "server"
+   ],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated; solar upgrade is optional.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.96,
+    "peakWithSurgeKw": 2.46,
+    "usableKwh": 18,
+    "dailyNeedKwh": 7.14,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.9,
+    "peakWithSurgeKw": 2.4,
+    "usableKwh": 18,
+    "dailyNeedKwh": 4.14,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/10kva-inverter-with-16kwh-lithium-battery-and-9-panels-58jS1EwW3SYV0hW2LHDCdqJG.html",
+   "place": "Ikeja",
+   "priceNgn": 6500000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2267,
+   "inverter": {
+    "value": 10,
+    "unit": "kVA",
+    "kw": 8
+   },
+   "batteryKwh": 16,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "borehole pump",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "deep freezer",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "Panel wattage is left as a placeholder; buyer cannot judge array size.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.82,
+    "peakWithSurgeKw": 2.32,
+    "usableKwh": 14.4,
+    "dailyNeedKwh": 5.6,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.82,
+    "peakWithSurgeKw": 2.32,
+    "usableKwh": 14.4,
+    "dailyNeedKwh": 2.6,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/1kva-solar-installation-package-s2lQRcPeGBWdcy9KhbAjQAx7.html",
+   "place": "Ikeja",
+   "priceNgn": 670000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2053,
+   "inverter": {
+    "value": 1,
+    "unit": "kVA",
+    "kw": 0.8
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "mobile charger",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "phone",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "tablet",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "low-power electronic device",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "tablet",
+    "low-power electronic device"
+   ],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery kWh, voltage or Ah given.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel wattage given.",
+     "by": "model"
+    },
+    {
+     "kind": "other",
+     "field": "panels",
+     "note": "Panel count is a range, not a single number.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.23,
+    "peakWithSurgeKw": 0.23,
+    "usableKwh": null,
+    "dailyNeedKwh": 1.33,
+    "dailySolarKwh": 0,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/2kva-solar-installation-package-fXMpsqSXfXydUijdynQPhbSe.html",
+   "place": "Ikeja",
+   "priceNgn": 1600000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2076,
+   "inverter": {
+    "value": 2,
+    "unit": "kVA",
+    "kw": 1.6
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "mobile charger",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "phone",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "tablet",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "low-power electronic device",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "tablet",
+    "low-power electronic device"
+   ],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "Battery capacity not stated; only count given.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "Panel wattage not stated; only count given.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.23,
+    "peakWithSurgeKw": 0.23,
+    "usableKwh": null,
+    "dailyNeedKwh": 1.33,
+    "dailySolarKwh": 0,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/3-5kva-hybrid-solar-installation-package-6qqqkHawzLYD843Wmg90r3.html",
+   "place": "Ikeja",
+   "priceNgn": 2500000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1953,
+   "inverter": {
+    "value": 3.5,
+    "unit": "kVA",
+    "kw": 2.8000000000000003
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "computer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "blender",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "toaster",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "Battery capacity in kWh, Ah or volts is not stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "Panel wattage is not stated.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 1.7,
+    "peakWithSurgeKw": 1.94,
+    "usableKwh": null,
+    "dailyNeedKwh": 3.85,
+    "dailySolarKwh": 0,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/3-5kva-solar-system-installation-5Py9ZFVk5IqEGPWlNSkmThpw.html",
+   "place": "Ikeja",
+   "priceNgn": 1900000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1269,
+   "inverter": {
+    "value": 3.5,
+    "unit": "kVA",
+    "kw": 2.8000000000000003
+   },
+   "batteryKwh": null,
+   "chemistry": "lead-acid",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "computer",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity in kWh, volts or Ah stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.23,
+    "peakWithSurgeKw": 0.53,
+    "usableKwh": null,
+    "dailyNeedKwh": 3.73,
+    "dailySolarKwh": 0,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/3-5kva-solar-system-installation-dJSL2HcxBzsAigaFyiHgm0ja.html",
+   "place": "Ikeja",
+   "priceNgn": 2800000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 3624,
+   "inverter": {
+    "value": 3.5,
+    "unit": "kVA",
+    "kw": 2.8000000000000003
+   },
+   "batteryKwh": null,
+   "chemistry": "lead-acid",
+   "batteryTypeAssumed": false,
+   "panelsW": 1600,
+   "appliances": [
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "light bulb",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "decoder",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "wi-fi router",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": "small"
+    },
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": "small"
+    },
+    {
+     "name": "pos terminal",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "printer",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "pos terminal"
+   ],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "2 batteries listed, but no capacity (kWh, or volts and Ah) is stated, so the running time cannot be worked out.",
+     "by": "check"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.34,
+    "peakWithSurgeKw": 0.64,
+    "usableKwh": null,
+    "dailyNeedKwh": 4.25,
+    "dailySolarKwh": 5.4,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/5kva-48v-solar-system-and-installation-3eGeNO8TQunQ1I97GW7qFUMf.html",
+   "place": "Ikeja",
+   "priceNgn": 3100000,
+   "readOn": "2026-12-18",
+   "model": "glm-5p3-flash",
+   "ms": 3865,
+   "inverter": {
+    "value": 5,
+    "unit": "kVA",
+    "kw": 4
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "led light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "Battery count given but no capacity, voltage or chemistry stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "Panel count given but wattage per panel not stated.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.97,
+    "peakWithSurgeKw": 2.48,
+    "usableKwh": null,
+    "dailyNeedKwh": 5.54,
+    "dailySolarKwh": 0,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.23,
+    "peakWithSurgeKw": 0.53,
+    "usableKwh": null,
+    "dailyNeedKwh": 2.54,
+    "dailySolarKwh": 0,
+    "startOfNight": null
+   }
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/5kva-48vdc-solar-system-installation-buy-now-pay-later-q7DvVpbh8inK86INRgOmWDgn.html",
+   "place": "Ikeja",
+   "priceNgn": 2845000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2222,
+   "inverter": {
+    "value": 5,
+    "unit": "kVA",
+    "kw": 4
+   },
+   "batteryKwh": 9.6,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": 2100,
+   "appliances": [
+    {
+     "name": "freezer/fridge",
+     "count": 5,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 4,
+     "size": null
+    },
+    {
+     "name": "lighting point",
+     "count": 18,
+     "size": null
+    },
+    {
+     "name": "decoder",
+     "count": 3,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 3,
+     "size": null
+    },
+    {
+     "name": "music system",
+     "count": 3,
+     "size": null
+    },
+    {
+     "name": "computer",
+     "count": 3,
+     "size": null
+    },
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "music system"
+   ],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "18:00",
+    "offBeforeDawn": true,
+    "hoursOff": 18.5,
+    "peakLoadKw": 1.68,
+    "peakWithSurgeKw": 3.17,
+    "usableKwh": 8.64,
+    "dailyNeedKwh": 18.52,
+    "dailySolarKwh": 7.09,
+    "startOfNight": 0
+   },
+   "withoutAirConditioner": {
+    "verdict": "runs-out",
+    "offAt": "18:00",
+    "offBeforeDawn": true,
+    "hoursOff": 18.5,
+    "peakLoadKw": 1.25,
+    "peakWithSurgeKw": 1.75,
+    "usableKwh": 8.64,
+    "dailyNeedKwh": 15.52,
+    "dailySolarKwh": 7.09,
+    "startOfNight": 0
+   }
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/7-5kva-solar-installation-yKuOk8CVzN7kbuQOartLIWaF.html",
+   "place": "Ikeja",
+   "priceNgn": 2650000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1701,
+   "inverter": {
+    "value": 7.5,
+    "unit": "kVA",
+    "kw": 6
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "computer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "household equipment",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "household equipment"
+   ],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery kWh, voltage or Ah given.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel wattage given.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.96,
+    "peakWithSurgeKw": 2.46,
+    "usableKwh": null,
+    "dailyNeedKwh": 6.38,
+    "dailySolarKwh": 0,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.21,
+    "peakWithSurgeKw": 0.45,
+    "usableKwh": null,
+    "dailyNeedKwh": 3.38,
+    "dailySolarKwh": 0,
+    "startOfNight": null
+   }
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/7-5kva-solar-solution-with-4-batteries-Bxy6GYP9RG3ShFo7Z72Nfimz.html",
+   "place": "Ikeja",
+   "priceNgn": 2800000,
+   "readOn": "2026-12-18",
+   "model": "glm-5p3-flash",
+   "ms": 2717,
+   "inverter": {
+    "value": 7.5,
+    "unit": "kVA",
+    "kw": 6
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fridge",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "pc",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity, voltage, Ah or chemistry given",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "Panel wattage not stated",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.96,
+    "peakWithSurgeKw": 2.46,
+    "usableKwh": null,
+    "dailyNeedKwh": 6.38,
+    "dailySolarKwh": 0,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.21,
+    "peakWithSurgeKw": 0.45,
+    "usableKwh": null,
+    "dailyNeedKwh": 3.38,
+    "dailySolarKwh": 0,
+    "startOfNight": null
+   }
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/afriipower-3-5kva-48v-mppt-solar-hybrid-inverter-mzrXJFysO7BNPLlWXSWAdw2N.html",
+   "place": "Ikeja",
+   "priceNgn": 550000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1811,
+   "inverter": {
+    "value": 3.5,
+    "unit": "kVA",
+    "kw": 2.8000000000000003
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/complete-5kva-solar-setup-vdjrI7a5VcwTrLC6R6jCceAS.html",
+   "place": "Ikeja",
+   "priceNgn": 2950000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2804,
+   "inverter": {
+    "value": 5,
+    "unit": "kVA",
+    "kw": 4
+   },
+   "batteryKwh": 10.56,
+   "chemistry": "lead-acid",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "fridge",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "computer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "printer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "cctv",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "water pump",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": "small"
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "contradiction",
+     "field": "panels",
+     "note": "Panel wattage given as a range, not one rating.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "The panel wattage is not stated.",
+     "by": "check"
+    }
+   ],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "00:45",
+    "offBeforeDawn": true,
+    "hoursOff": 17.25,
+    "peakLoadKw": 1.05,
+    "peakWithSurgeKw": 2.55,
+    "usableKwh": 5.28,
+    "dailyNeedKwh": 8.96,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "runs-out",
+    "offAt": "12:00",
+    "offBeforeDawn": false,
+    "hoursOff": 6,
+    "peakLoadKw": 1.03,
+    "peakWithSurgeKw": 2.54,
+    "usableKwh": 5.28,
+    "dailyNeedKwh": 5.96,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/complete-industrial-capacity-solar-system-setup-with-full-5yr-warranty-A6OViNxC9HE7RQkjBmJVBNFY.html",
+   "place": "Ikeja",
+   "priceNgn": 38000000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1781,
+   "inverter": {
+    "value": 50,
+    "unit": "kVA",
+    "kw": 40
+   },
+   "batteryKwh": 100,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 18000,
+   "appliances": [
+    {
+     "name": "industrial equipment",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "pumping machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "electrical outlet",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "industrial equipment",
+    "electrical outlet"
+   ],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.75,
+    "peakWithSurgeKw": 2.25,
+    "usableKwh": 90,
+    "dailyNeedKwh": 3.38,
+    "dailySolarKwh": 60.76,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.75,
+    "peakWithSurgeKw": 2.25,
+    "usableKwh": 90,
+    "dailyNeedKwh": 0.38,
+    "dailySolarKwh": 60.76,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/solar-system-installation-10kva-sBSU9hnY6syU8rS3lgAhO3o3.html",
+   "place": "Ikeja",
+   "priceNgn": 8500000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1847,
+   "inverter": {
+    "value": 10,
+    "unit": "kVA",
+    "kw": 8
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "Battery capacity is not stated; only the number of batteries is given.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "Panel wattage is not stated; only the number of panels is given.",
+     "by": "model"
+    },
+    {
+     "kind": "other",
+     "field": "appliances",
+     "note": "Text lists building types, not appliances.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ikeja/power-equipments/solar-system-installation-smart-energy-for-modern-living-2CCS6na1xt0xi2KpXgD3k69E.html",
+   "place": "Ikeja",
+   "priceNgn": 4800000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1240,
+   "inverter": {
+    "value": null,
+    "unit": null,
+    "kw": null
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "inverter",
+     "note": "No inverter power rating stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ikorodu/power-equipments/1-5kva-more-power-hybrid-solar-package-quality-you-can-trust-1fNNb6NNnU1obQiBy6r3Xlsz.html",
+   "place": "Ikorodu",
+   "priceNgn": 800000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1808,
+   "inverter": {
+    "value": 1.5,
+    "unit": "kVA",
+    "kw": 1.2000000000000002
+   },
+   "batteryKwh": 3,
+   "chemistry": "lead-acid",
+   "batteryTypeAssumed": false,
+   "panelsW": 1200,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ikorodu/power-equipments/17-5kwh-lithium-battery-12kva-hybrid-inverter-12x600w-solar-panels-2Awl5hUTSgvNeYfvALxevJ8S.html",
+   "place": "Ikorodu",
+   "priceNgn": 7000000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1950,
+   "inverter": {
+    "value": 12,
+    "unit": "kVA",
+    "kw": 9.600000000000001
+   },
+   "batteryKwh": 17.5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 7200,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ikoyi-obalende/power-equipments/16kwh-10kva-cworth-inverter-and-battery-full-package-tVv5vazkm9vEz4cW6iRDv1y3.html",
+   "place": "Ikoyi",
+   "priceNgn": 2900000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2465,
+   "inverter": {
+    "value": 10,
+    "unit": "kVA",
+    "kw": 8
+   },
+   "batteryKwh": 16,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No solar panels or panel wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ikoyi-obalende/power-equipments/solar-energy-package-16kva-inverter-60kwh-lithium-storage-pivclhUuP6rIQR508H8VW2Hh.html",
+   "place": "Ikoyi",
+   "priceNgn": 15000000,
+   "readOn": "2026-12-18",
+   "model": "glm-5p3-flash",
+   "ms": 2992,
+   "inverter": {
+    "value": 16,
+    "unit": "kVA",
+    "kw": 12.8
+   },
+   "batteryKwh": 60,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No solar panels specified despite being a solar package.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/lagos-abule-egba/power-equipments/bronze-solar-package-yrAAyjfbrUxDgc54XJYDNXuP.html",
+   "place": "Abule Egba",
+   "priceNgn": 1900000,
+   "readOn": "2026-12-18",
+   "model": "glm-5p3-flash",
+   "ms": 2824,
+   "inverter": {
+    "value": null,
+    "unit": null,
+    "kw": null
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "inverter",
+     "note": "No inverter rating given for the Bronze Solar Package.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/lagos-abule-egba/power-equipments/complete-3kw-solar-setup-2-5kwh-battery-3x-650w-panels-install-za3RibXoqTaikG7mVtUrlXfb.html",
+   "place": "Abule Egba",
+   "priceNgn": 1650000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2645,
+   "inverter": {
+    "value": 3,
+    "unit": "kW",
+    "kw": 3
+   },
+   "batteryKwh": 2.5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 1950,
+   "appliances": [
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "decoder",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "sound system",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "standing fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "ceiling fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "led light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "security bulb",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "printer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "wi-fi router",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fridge",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "22:30",
+    "offBeforeDawn": true,
+    "hoursOff": 8.75,
+    "peakLoadKw": 0.67,
+    "peakWithSurgeKw": 1.17,
+    "usableKwh": 2.25,
+    "dailyNeedKwh": 5.84,
+    "dailySolarKwh": 6.58,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/lagos-abule-egba/power-equipments/premium-powermax-6kva-solar-package-combine-with-installation-aMrCJpJ3HxbPqTlqIj88OaqI.html",
+   "place": "Abule Egba",
+   "priceNgn": 4000000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1696,
+   "inverter": {
+    "value": 6,
+    "unit": "kVA",
+    "kw": 4.800000000000001
+   },
+   "batteryKwh": 10,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 3600,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/lagos-island-west/power-equipments/6-2kva-solar-package-with-15-5kwh-battery-5200w-panels-uAmjFEbyOGeT61YD2EBgfiRY.html",
+   "place": "Lagos Island (Eko)",
+   "priceNgn": 4500615,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1927,
+   "inverter": {
+    "value": 6.2,
+    "unit": "kVA",
+    "kw": 4.960000000000001
+   },
+   "batteryKwh": 15.5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 5200,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 2,
+     "size": "1.5 hp"
+    },
+    {
+     "name": "water dispenser",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "electric iron",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": "50-inch"
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "ceiling fan",
+     "count": 2,
+     "size": null
+    },
+    {
+     "name": "standing fan",
+     "count": 2,
+     "size": null
+    },
+    {
+     "name": "led light",
+     "count": 25,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "04:15",
+    "offBeforeDawn": true,
+    "hoursOff": 2.5,
+    "peakLoadKw": 2.6,
+    "peakWithSurgeKw": 4.6,
+    "usableKwh": 13.95,
+    "dailyNeedKwh": 14.59,
+    "dailySolarKwh": 17.55,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 1.07,
+    "peakWithSurgeKw": 1.31,
+    "usableKwh": 13.95,
+    "dailyNeedKwh": 6.59,
+    "dailySolarKwh": 17.55,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/lekki/power-equipments/30kva-solar-inverter-system-installation-power-from-the-sun-p7XUPMYFd0MdjfaQqK5hWsGr.html",
+   "place": "Lekki",
+   "priceNgn": 33000000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2284,
+   "inverter": {
+    "value": 30,
+    "unit": "kVA",
+    "kw": 24
+   },
+   "batteryKwh": 90,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 31200,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 10,
+     "size": "1.5 hp"
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "computer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "microwave",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "water heater",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "water pump",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [],
+   "result": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 10.15,
+    "peakWithSurgeKw": 12.15,
+    "usableKwh": 81,
+    "dailyNeedKwh": 44.97,
+    "dailySolarKwh": 105.32,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 1.75,
+    "peakWithSurgeKw": 2.5,
+    "usableKwh": 81,
+    "dailyNeedKwh": 4.97,
+    "dailySolarKwh": 105.32,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/lekki/power-equipments/heavyduty-srne-30kva-inverter-with-30kwh-lithium-ion-battery-wxWnostrLjiXgEiJ6GZ7kzR6.html",
+   "place": "Lekki",
+   "priceNgn": 21520000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2349,
+   "inverter": {
+    "value": 30,
+    "unit": "kVA",
+    "kw": 24
+   },
+   "batteryKwh": 30,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 32500,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 10,
+     "size": "1.5 hp"
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "computer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "microwave",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "water heater",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "water pump",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "23:15",
+    "offBeforeDawn": true,
+    "hoursOff": 7.25,
+    "peakLoadKw": 10.15,
+    "peakWithSurgeKw": 12.15,
+    "usableKwh": 27,
+    "dailyNeedKwh": 44.97,
+    "dailySolarKwh": 109.71,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 1.75,
+    "peakWithSurgeKw": 2.5,
+    "usableKwh": 27,
+    "dailyNeedKwh": 4.97,
+    "dailySolarKwh": 109.71,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/maitama/power-equipments/deye-5kw-sun-sg04lp3-eu-5kva-hybrid-solar-inverter-5j8mLGEqfEAhqU4YzwIWCaEn.html",
+   "place": "Maitama",
+   "priceNgn": 2622452,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 4025,
+   "inverter": {
+    "value": 5,
+    "unit": "kW",
+    "kw": 5
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "contradiction",
+     "field": "inverter",
+     "note": "Listed as 5kw and 5KVA; units differ.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity in kWh stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or per-panel wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/maitama/power-equipments/deye-8kw-sun-sg04lp3-eu-8kva-hybrid-solar-inverter-n2kh6midEbAWmeutr6xDdoqk.html",
+   "place": "Maitama",
+   "priceNgn": 2814599,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 4676,
+   "inverter": {
+    "value": 8,
+    "unit": "kW",
+    "kw": 8
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity (kWh) stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or panel wattage stated.",
+     "by": "model"
+    },
+    {
+     "kind": "other",
+     "field": "inverter",
+     "note": "Listed as both 8KW and 8KVA; no power factor stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/maryland/power-equipments/10kva-solar-inverter-30kwh-lithium-battery-clean-uninterrupted-power-hjF2WZ9W2XH8P2BUQMKAlJK7.html",
+   "place": "Maryland",
+   "priceNgn": 12000000,
+   "readOn": "2026-12-18",
+   "model": "glm-5p3-flash",
+   "ms": 10013,
+   "inverter": {
+    "value": 10,
+    "unit": "kVA",
+    "kw": 8
+   },
+   "batteryKwh": 20,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 11000,
+   "appliances": [
+    {
+     "name": "fridge",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "air conditioner",
+     "count": 4,
+     "size": "1 HP"
+    },
+    {
+     "name": "fan",
+     "count": 5,
+     "size": null
+    },
+    {
+     "name": "lighting point",
+     "count": 50,
+     "size": "5watts"
+    },
+    {
+     "name": "decoder",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "led tv",
+     "count": 4,
+     "size": null
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "pumping machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "blender",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "music system",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "music system"
+   ],
+   "promisesRunningTime": true,
+   "flags": [],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "00:45",
+    "offBeforeDawn": true,
+    "hoursOff": 5.75,
+    "peakLoadKw": 3.88,
+    "peakWithSurgeKw": 5.38,
+    "usableKwh": 18,
+    "dailyNeedKwh": 20.79,
+    "dailySolarKwh": 37.13,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.89,
+    "peakWithSurgeKw": 2.35,
+    "usableKwh": 18,
+    "dailyNeedKwh": 8.79,
+    "dailySolarKwh": 37.13,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/ojo/power-equipments/16kwh-lithium-battery-8kva-inverter-12pics-450w-panels-full-package-hSnpRHcjpxbZ7hpFnDYvERN2.html",
+   "place": "Ojo",
+   "priceNgn": 4800000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1172,
+   "inverter": {
+    "value": 8,
+    "unit": "kVA",
+    "kw": 6.4
+   },
+   "batteryKwh": 16,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "The panel wattage is not stated.",
+     "by": "check"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ojo/power-equipments/2-5kwh-lithium-battery-and-3kva-hybrid-inverter-itel-combo-package-1yZpcMOgDc2vMqUD9pz7Mhmm.html",
+   "place": "Ojo",
+   "priceNgn": 890000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1575,
+   "inverter": {
+    "value": 3,
+    "unit": "kVA",
+    "kw": 2.4000000000000004
+   },
+   "batteryKwh": 2.5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "decoder",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "wi-fi router",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "cctv",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated; buyer cannot size solar array.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "04:45",
+    "offBeforeDawn": true,
+    "hoursOff": 13.25,
+    "peakLoadKw": 0.27,
+    "peakWithSurgeKw": 0.27,
+    "usableKwh": 2.25,
+    "dailyNeedKwh": 2.4,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ojo/power-equipments/5kva-solar-power-system-package-zcToxMMSWU6a4pwuL7SGv3TV.html",
+   "place": "Ojo",
+   "priceNgn": 2800000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2307,
+   "inverter": {
+    "value": 5,
+    "unit": "kVA",
+    "kw": 4
+   },
+   "batteryKwh": null,
+   "chemistry": "lead-acid",
+   "batteryTypeAssumed": false,
+   "panelsW": 3300,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "Battery capacity (kWh or Ah) not stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/ojo/power-equipments/complete-package-of-3-6-kva-hybrid-inverter-and-3kwh-lithium-battery-jYJBwfvUPlyMmvnVPEwNfnfR.html",
+   "place": "Ojo",
+   "priceNgn": 1600000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1247,
+   "inverter": {
+    "value": 3.6,
+    "unit": "kVA",
+    "kw": 2.8800000000000003
+   },
+   "batteryKwh": 3,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 2200,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": "1.5 hp"
+    },
+    {
+     "name": "fridge",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "23:00",
+    "offBeforeDawn": true,
+    "hoursOff": 7.75,
+    "peakLoadKw": 1.04,
+    "peakWithSurgeKw": 3.04,
+    "usableKwh": 2.7,
+    "dailyNeedKwh": 5.08,
+    "dailySolarKwh": 7.43,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.04,
+    "peakWithSurgeKw": 0.28,
+    "usableKwh": 2.7,
+    "dailyNeedKwh": 1.08,
+    "dailySolarKwh": 7.43,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/ojo/power-equipments/felicity-ivem-5kva-48v-low-voltage-solar-inverter-with-mppt-brHSgwgurzDc00vpKUvhCKIl.html",
+   "place": "Ojo",
+   "priceNgn": 980000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1412,
+   "inverter": {
+    "value": 5,
+    "unit": "kVA",
+    "kw": 4
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity, voltage or amp-hour rating stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated despite MPPT charger.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/oredo/power-equipments/3-5kva-solar-hybrid-inverter-220ah-tubular-batteries-dURrdwnbKlmkajxVssadsDd4.html",
+   "place": "Benin City",
+   "priceNgn": 1800000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1451,
+   "inverter": {
+    "value": 3.5,
+    "unit": "kVA",
+    "kw": 2.8000000000000003
+   },
+   "batteryKwh": null,
+   "chemistry": "lead-acid",
+   "batteryTypeAssumed": false,
+   "panelsW": 1800,
+   "appliances": [
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "lighting point",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fridge",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "Battery voltage not stated, so kWh capacity is unknown.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.55,
+    "peakWithSurgeKw": 1.04,
+    "usableKwh": null,
+    "dailyNeedKwh": 2.67,
+    "dailySolarKwh": 6.08,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/oredo/power-equipments/solar-system-installation-6kw-hybrid-inverter-5kwh4-5kwp-pv-capacity-5S2AyFLE12k9xkjJ3dbSxjQz.html",
+   "place": "Benin City",
+   "priceNgn": 3500000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 3043,
+   "inverter": {
+    "value": 6,
+    "unit": "kW",
+    "kw": 6
+   },
+   "batteryKwh": 5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 4500,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": "1Hp"
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fridge",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "lighting",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "microwave",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "blender",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "Panel count and per-panel wattage not stated.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "00:15",
+    "offBeforeDawn": true,
+    "hoursOff": 6.5,
+    "peakLoadKw": 1.1,
+    "peakWithSurgeKw": 2.52,
+    "usableKwh": 4.5,
+    "dailyNeedKwh": 7.46,
+    "dailySolarKwh": 15.19,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 1.1,
+    "peakWithSurgeKw": 1.41,
+    "usableKwh": 4.5,
+    "dailyNeedKwh": 4.46,
+    "dailySolarKwh": 15.19,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/orile/power-equipments/generator-alternative-48v-hybrid-7-5kva-solar-inverter-wpB1OUm74EiH55RN9yi0QsUi.html",
+   "place": "Orile",
+   "priceNgn": 750000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1963,
+   "inverter": {
+    "value": 7.5,
+    "unit": "kVA",
+    "kw": 6
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity (kWh, Ah or V) stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/port-harcourt/power-equipments/complete-premium-10kva-48v-15kwh-solar-energy-system-setup-BL2YwswCcLoNOvfV4f5G9RZS.html",
+   "place": "Port-Harcourt",
+   "priceNgn": 4925000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2010,
+   "inverter": {
+    "value": 10,
+    "unit": "kVA",
+    "kw": 8
+   },
+   "batteryKwh": 15,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": 11050,
+   "appliances": [
+    {
+     "name": "fridge",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "freezer",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "air conditioner",
+     "count": 4,
+     "size": "1 hp"
+    },
+    {
+     "name": "fan",
+     "count": 5,
+     "size": null
+    },
+    {
+     "name": "lighting point",
+     "count": 50,
+     "size": "5 watts"
+    },
+    {
+     "name": "dstv decoder",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 4,
+     "size": null
+    },
+    {
+     "name": "washing machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "pumping machine",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "blender",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "music system",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "music system"
+   ],
+   "promisesRunningTime": false,
+   "flags": [],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "23:30",
+    "offBeforeDawn": true,
+    "hoursOff": 7,
+    "peakLoadKw": 3.88,
+    "peakWithSurgeKw": 5.38,
+    "usableKwh": 13.5,
+    "dailyNeedKwh": 20.79,
+    "dailySolarKwh": 37.3,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.89,
+    "peakWithSurgeKw": 2.35,
+    "usableKwh": 13.5,
+    "dailyNeedKwh": 8.79,
+    "dailySolarKwh": 37.3,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/port-harcourt/power-equipments/eco-28-the-ultimate-3-6kva-3kwh-hybrid-all-in-one-solar-system-5ntdgKa7bX3WBAaNKvdTBWKU.html",
+   "place": "Port-Harcourt",
+   "priceNgn": 969000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 3379,
+   "inverter": {
+    "value": 3.6,
+    "unit": "kVA",
+    "kw": 2.8800000000000003
+   },
+   "batteryKwh": 3.02,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": "double-door"
+    },
+    {
+     "name": "lighting",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "contradiction",
+     "field": "battery",
+     "note": "Title says 3kWh; bullet says 3.02kWh storage.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage; 5000W is solar input.",
+     "by": "model"
+    },
+    {
+     "kind": "other",
+     "field": "battery",
+     "note": "Chemistry stated as Solid State, not lithium or lead-acid.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "23:15",
+    "offBeforeDawn": true,
+    "hoursOff": 18.75,
+    "peakLoadKw": 0.84,
+    "peakWithSurgeKw": 2.35,
+    "usableKwh": 2.72,
+    "dailyNeedKwh": 4.33,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.1,
+    "peakWithSurgeKw": 0.34,
+    "usableKwh": 2.72,
+    "dailyNeedKwh": 1.33,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/port-harcourt/power-equipments/next-gen-solar-generator-3kva-2-56kwh-solid-state-solar-system-ATbUZjpyWTxje1RqeHcBJw87.html",
+   "place": "Port-Harcourt",
+   "priceNgn": 706800,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 3547,
+   "inverter": {
+    "value": 3,
+    "unit": "kVA",
+    "kw": 2.4000000000000004
+   },
+   "batteryKwh": 2.56,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": "double-door"
+    },
+    {
+     "name": "air conditioner",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "laptop",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated; 1500w is max solar charging input.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "runs-out",
+    "offAt": "22:30",
+    "offBeforeDawn": true,
+    "hoursOff": 19.5,
+    "peakLoadKw": 0.95,
+    "peakWithSurgeKw": 2.45,
+    "usableKwh": 2.3,
+    "dailyNeedKwh": 5.08,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": {
+    "verdict": "runs-out",
+    "offAt": "08:45",
+    "offBeforeDawn": false,
+    "hoursOff": 9.25,
+    "peakLoadKw": 0.2,
+    "peakWithSurgeKw": 0.44,
+    "usableKwh": 2.3,
+    "dailyNeedKwh": 2.08,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   }
+  },
+  {
+   "url": "https://jiji.ng/victoria-island/power-equipments/bluegate-solar-inverter-3-5kva-eMlcT53Hyt1vHBAR8CboMsjW.html",
+   "place": "Victoria Island",
+   "priceNgn": 495000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2062,
+   "inverter": {
+    "value": 3.5,
+    "unit": "kVA",
+    "kw": 2.8000000000000003
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": true,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity stated.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/wuse-ii/power-equipments/5kva-felicity-all-in-one-inverter-with-5kwh-lithium-battery-iFgazTm8XuoxVXh6usPEYQJY.html",
+   "place": "Wuse 2",
+   "priceNgn": 1450000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1827,
+   "inverter": {
+    "value": 5,
+    "unit": "kVA",
+    "kw": 4
+   },
+   "batteryKwh": 5,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated.",
+     "by": "model"
+    }
+   ],
+   "result": null,
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/wuse-ii/power-equipments/itel-3kw-hybrid-inverter-5-12kwh-lithium-battery-combo-uEDDHab9IgDDq1HwfoReNAKC.html",
+   "place": "Wuse 2",
+   "priceNgn": 1480000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 3687,
+   "inverter": {
+    "value": 3,
+    "unit": "kW",
+    "kw": 3
+   },
+   "batteryKwh": 5.12,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "light",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "computer",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [],
+   "promisesRunningTime": false,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No panel count or wattage stated; panels are sold separately.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "lasts",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.21,
+    "peakWithSurgeKw": 0.45,
+    "usableKwh": 4.61,
+    "dailyNeedKwh": 3.38,
+    "dailySolarKwh": 0,
+    "startOfNight": 1
+   },
+   "withoutAirConditioner": null
+  },
+  {
+   "url": "https://jiji.ng/yaba/power-equipments/luxwatt-hybrid-solar-inverter-wall-lithium-battery-setup-5jXfTKGXpxozcfvBks0OWiDN.html",
+   "place": "Yaba",
+   "priceNgn": 2700000,
+   "readOn": "2026-12-18",
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1705,
+   "inverter": {
+    "value": null,
+    "unit": null,
+    "kw": null
+   },
+   "batteryKwh": null,
+   "chemistry": "lithium",
+   "batteryTypeAssumed": false,
+   "panelsW": null,
+   "appliances": [
+    {
+     "name": "refrigerator",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "television",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "fan",
+     "count": 1,
+     "size": null
+    },
+    {
+     "name": "electronics",
+     "count": 1,
+     "size": null
+    }
+   ],
+   "notSimulated": [
+    "electronics"
+   ],
+   "promisesRunningTime": true,
+   "flags": [
+    {
+     "kind": "missing",
+     "field": "inverter",
+     "note": "No inverter power rating given.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "battery",
+     "note": "No battery capacity in kWh, volts or Ah given.",
+     "by": "model"
+    },
+    {
+     "kind": "missing",
+     "field": "panels",
+     "note": "No solar panels or panel wattage mentioned.",
+     "by": "model"
+    }
+   ],
+   "result": {
+    "verdict": "cannot-tell",
+    "offAt": null,
+    "offBeforeDawn": false,
+    "hoursOff": 0,
+    "peakLoadKw": 0.16,
+    "peakWithSurgeKw": 0.4,
+    "usableKwh": null,
+    "dailyNeedKwh": 1.93,
+    "dailySolarKwh": 0,
+    "startOfNight": null
+   },
+   "withoutAirConditioner": null
+  }
+ ]
+}
