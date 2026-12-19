@@ -1,7 +1,7 @@
 import { judgeReading } from '@/core/judge.ts';
 import { readAd } from '@/core/read.ts';
 import { fetchAd, isJijiAdUrl } from '@/lib/jiji.ts';
-import { allow, apiKey } from '@/lib/limit.ts';
+import { allow, apiKey, PER_WINDOW } from '@/lib/limit.ts';
 import { isReaderError } from '@/lib/reader.ts';
 import { storedRead, STORED_ON } from '@/lib/stored.ts';
 
@@ -12,7 +12,7 @@ const MAX_CHARS = 6000;
 
 /** Reads one ad or quote (pasted text, or a link to a Jiji.ng ad) and runs it on its own promised appliances. */
 export async function POST(request: Request) {
-  if (!allow(request, 40)) return Response.json({ error: 'Too many requests. Try again in a few minutes.' }, { status: 429 });
+  if (!allow(request, PER_WINDOW)) return Response.json({ error: 'Too many requests. Try again in a few minutes.' }, { status: 429 });
   let input = '';
   try {
     input = String((await request.json()).text ?? '').trim();

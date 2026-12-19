@@ -1,7 +1,7 @@
 import { judgeReading, offBeforeDawn } from '@/core/judge.ts';
 import { batteryKwh, panelsW, readAd } from '@/core/read.ts';
 import { fetchAd } from '@/lib/jiji.ts';
-import { allow, apiKey } from '@/lib/limit.ts';
+import { allow, apiKey, PER_WINDOW } from '@/lib/limit.ts';
 import { market } from '@/lib/market.ts';
 import { storedRead, STORED_ON } from '@/lib/stored.ts';
 
@@ -17,7 +17,7 @@ const PARALLEL = 6;
  * streams one JSON line per ad as it finishes, so the page can show the reading happen.
  */
 export async function POST(request: Request) {
-  if (!allow(request, 40, COUNT)) return Response.json({ error: 'Too many requests. Try again in a few minutes.' }, { status: 429 });
+  if (!allow(request, PER_WINDOW, COUNT)) return Response.json({ error: 'Too many requests. Try again in a few minutes.' }, { status: 429 });
   let key: string | null = null;
   try {
     key = apiKey();

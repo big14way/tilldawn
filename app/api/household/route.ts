@@ -1,6 +1,6 @@
 import { readHousehold } from '@/core/household.ts';
 import { loadsFor } from '@/core/loads.ts';
-import { allow, apiKey } from '@/lib/limit.ts';
+import { allow, apiKey, PER_WINDOW } from '@/lib/limit.ts';
 import { isReaderError } from '@/lib/reader.ts';
 
 export const runtime = 'nodejs';
@@ -8,7 +8,7 @@ export const maxDuration = 60;
 
 /** Turns a household's own description of its appliances into loads. */
 export async function POST(request: Request) {
-  if (!allow(request, 40)) return Response.json({ error: 'Too many requests. Try again in a few minutes.' }, { status: 429 });
+  if (!allow(request, PER_WINDOW)) return Response.json({ error: 'Too many requests. Try again in a few minutes.' }, { status: 429 });
   let text = '';
   try {
     text = String((await request.json()).text ?? '').trim();
