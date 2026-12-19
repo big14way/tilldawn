@@ -19,14 +19,14 @@ On the live site, nothing to install:
 1. Open https://tilldawn.vercel.app and scroll to **Your quote, checked.** Before you paste anything it shows an example night: the chart goes dark at 3 a.m. and the headline reads "Off at 3 a.m."
 2. Click **An example quote**. In a few seconds you should see which model read it and at what speed, the flags (six 450 W panels make 2,700 W but the text says 3 kW; the battery is given in amp-hours with no voltage), and the verdict "Can't tell", because the battery size cannot be worked out from the text. Under the flags, **Send these questions on WhatsApp** opens WhatsApp with the flags written out as questions for the seller.
 3. Click **The builder's own wall**. You should see 4.2 kVA, 2.56 kWh lithium and one flag: the panel wattage is missing.
-4. Under **Your own house**, type `1 hp air conditioner from 10pm to 5am, 2 fans all night, TV till 11, 5 bulbs` and click **Run my house on it**. The headline changes to about "Off at 11:15 p.m.", the chart goes dark from then, and the list under it shows the cheapest of the 70 real ads that would last the night with those appliances.
+4. Under **Your own house**, type `1 hp air conditioner from 10pm to 5am, 2 fans all night, TV till 11, 5 bulbs` and click **Run my house on it**. The headline changes to about "Off at 11:15 p.m.", the chart goes dark from then, and the list under it shows the cheapest of the 70 real ads that would last the night with those appliances. It runs on the package loaded in step 3.
 5. Scroll to **Read a dozen of them again, live** and click **Read 12 ads now**. Twelve rows appear in about 5 to 10 seconds, each with the model that served it, its speed, and the verdict.
 
 On your own machine, without a key (Node 24 or newer, no install step):
 
 ```sh
 git clone https://github.com/big14way/tilldawn && cd tilldawn
-npm test        # 46 tests pass: simulator, readers, appliance table, the Jiji fetcher, the builder's own wall, the stored-readings fallback, the reader-error helper
+npm test        # 46 tests: in a clean clone 45 pass and 1 is skipped (it needs dev/readings.json, which is not in the repository); they cover the simulator, readers, appliance table, the Jiji fetcher, the builder's own wall, the stored-readings fallback and the reader-error helper
 ```
 
 Optional, with a Nexus API key:
@@ -40,7 +40,7 @@ pnpm dev                # http://localhost:4317 (if that port is taken: pnpm exe
 To repeat the 70-ad measurement, collect the ads first; their text is not in this repo:
 
 ```sh
-python3 scripts/collect_ads.py                 # about 3 minutes, writes dev/ads-raw.json
+python3 scripts/collect_ads.py                 # about 3 to 5 minutes, writes dev/ads-raw.json
 node --env-file=.env scripts/measure.ts        # reads them through Nexus, writes data/market.json
 ```
 
@@ -67,7 +67,7 @@ The links, the specs the model extracted, the flags and each verdict are in [`da
 How to read these numbers:
 
 - The verdicts rest on the assumptions in `core/loads.ts` and `DEFAULTS` in `core/sim.ts`, which lean towards the seller: an unstated count is 1, an air conditioner of unstated size is 1 hp and runs four hours of the night, a freezer draws 60 W on average, and daytime appliances run one at a time around midday.
-- Five ads were checked against an answer key written before the reader existed: all 15 specs, 41 appliances and 4 flags came back right, twice. The key was drawn up from the ad text by my AI coding assistant, separately from the Nexus reader. The expected answers and what the reader returned are in [`data/reader-check.json`](data/reader-check.json), without the sellers' text. Of the other 65 readings, a few were compared with the ad text the same way; most were not checked.
+- Five ads were checked against an answer key written on 18 Dec, the day before the reader's first commit (19 Dec): all 15 specs, 41 appliances and 4 flags came back right, twice. The key was drawn up from the ad text by my AI coding assistant, separately from the Nexus reader. The expected answers and what the reader returned are in [`data/reader-check.json`](data/reader-check.json), without the sellers' text. Of the other 65 readings, a few were compared with the ad text the same way; most were not checked.
 - In `data/market.json`, `collectedOn` is the day the ad text was collected (18 Dec); the model read all 70 on 19 Dec.
 - Model replies vary a little between runs, so the flag counts move by a few from run to run.
 
@@ -82,7 +82,7 @@ I have a 4.2 kVA SAKO inverter and one 25.6 V, 100 Ah lithium battery (2.56 kWh)
 | 70 ads read in 31 s, six requests at a time | My laptop against the Nexus API, 19 Dec 2026 | `data/market.json` (`summary`, and `model` and `ms` on each ad) |
 | Models that served the reads: `deepseek-v4p1-flash-1214-ultrafast`, `glm-5p3`, `glm-5p3-flash` | Chosen by Nexus `auto`; the code never names a model | `core/nexus.ts`; the model name is shown on the page after every read |
 | Reader correct on 5 ads with a separate answer key | My laptop, twice | `data/reader-check.json` (expected answers and the reader's output; sellers' text left out) |
-| Simulator, appliance table, readers, Jiji fetcher | Anywhere, no key | `npm test` (46 tests; reader tests use canned replies) |
+| Simulator, appliance table, readers, Jiji fetcher | Anywhere, no key | `npm test` (46 tests, 1 skipped in a clean clone; reader tests use canned replies) |
 | Pasted text and household description read live | Vercel, production | Steps 2 to 4 above |
 | Twelve ads read live with a timer | Vercel, production | Step 5 above; 5.6 s when I ran it on 19 Dec |
 | The builder's own wall | My house; simulator on my laptop | Section above and its test |
@@ -91,6 +91,7 @@ I have a 4.2 kVA SAKO inverter and one 25.6 V, 100 Ah lithium battery (2.56 kWh)
 
 - Jiji.ng refuses requests from Vercel's servers (HTTP 403). On the live site, a link to one of the 70 listed ads, and the live read of twelve, use the text the server kept from 18 Dec 2026, and the page says so. A link to any other Jiji ad is refused with a message asking for the text to be pasted. On your own machine every ad is fetched fresh.
 - When Fireworks Nexus cannot be reached from the live site (for example when the API key has ended), a link to one of the 70 listed ads, and the live read of twelve, show the reading Nexus gave on 19 Dec 2026, and the page says so on that answer. Pasted text and the "your own house" box need the reader and show a plain "cannot be reached" message. The stored readings are kept on the server and are not in this repository, same as the saved ad text.
+- The saved ad text and the stored readings are two files that hold sellers' wording, so they are not in this repository. The live site is deployed from a folder that has them (`vercel deploy --prod`), and pushes to GitHub do not deploy (`vercel.json`). A deployment built from the repository alone would refuse links to the 70 listed ads and the live read of twelve.
 - The simulator is a model of an average night, not a guarantee. Battery age, heat, a cloudy week and how appliances are really used all move the result. The page says to treat the time as a question for the installer.
 - The appliance table is one set of typical Nigerian household figures. A buyer who states watts or hours overrides it.
 - One real system has been compared with the prediction, with a six-bar meter. No independent households have used it yet.
@@ -135,7 +136,7 @@ Without Nexus there is no reader, so there is nothing for the simulator to run. 
 
 ## Disclosures
 
-- **AI assistance and the coding agent.** Most of the code and this README were written by Claude Code, an AI coding agent, working to my direction. For most of the build week it ran on Anthropic's own model and was not connected to Nexus. On 19 Dec I connected Claude Code to Nexus with the Nexus CLI, with Nexus Auto limited to Fireworks-hosted open models (`nexus auto --providers fireworks`). Six commits were made that way on 19 Dec: `8bea63d` (tests for `lib/jiji.ts`), `efd4087` and `d14a7cd` (the "Send these questions on WhatsApp" link), `eedee1e` (the ad tables as stacked cards on phones), `fa6df52` (stored readings when the reader cannot be reached), and `e445870` (plain wording for stored rows and reader errors). Later commits made the same way: the README update that lists these, `1966874` (a higher per-visitor read limit on the live site), and the README notes about it and about the demo video. Everything else in the history was written on Anthropic's model. Inside the product and in the measurement, all model work is done by Nexus, as described above.
+- **AI assistance and the coding agent.** Most of the code and this README were written by Claude Code, an AI coding agent, working to my direction. For most of the build week it ran on Anthropic's own model and was not connected to Nexus. On 19 Dec I connected Claude Code to Nexus with the Nexus CLI, with Nexus Auto limited to Fireworks-hosted open models (`nexus auto --providers fireworks`). Six commits were made that way on 19 Dec: `8bea63d` (tests for `lib/jiji.ts`), `efd4087` and `d14a7cd` (the "Send these questions on WhatsApp" link), `eedee1e` (the ad tables as stacked cards on phones), `fa6df52` (stored readings when the reader cannot be reached), and `e445870` (plain wording for stored rows and reader errors). Later commits made the same way: the README update that lists these, `1966874` (a higher per-visitor read limit on the live site), the README notes about it and about the demo video, and the commit that turned off deploys from GitHub pushes and corrected the test count. Everything else in the history was written on Anthropic's model. Inside the product and in the measurement, all model work is done by Nexus, as described above.
 - **Prior work.** None. Everything here was written during the build week.
 - **Data.** The 70 ads are public listings on Jiji.ng, collected on 18 Dec 2026. This repo holds links and the figures extracted from them, not the sellers' text.
 - **Design.** The page layout follows Helioworks, a free Framer template. It was rebuilt from scratch; none of the template's files, images or text are used. The house illustrations are drawn in code for this project, and the photo of the battery and inverter is my own.
