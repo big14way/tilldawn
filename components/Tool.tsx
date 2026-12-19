@@ -134,7 +134,7 @@ export function Tool() {
   const flags = read?.flags ?? [];
   const r = read?.reading;
   const whatsapp = encodeURIComponent(
-    ['Before I pay, please confirm:', ...flags.map((f, i) => `${i + 1}. ${f.note}`), big].join('\n'),
+    ['Before I pay, please confirm:', ...flags.map((f, i) => `${i + 1}. ${f.note}`), '', `Tilldawn's check: ${big}. ${note}`].join('\n'),
   );
   return (
     <Reveal as="section" className="tool" id="check">
@@ -228,7 +228,7 @@ export function Tool() {
               ))}
               <p style={{ margin: '1em 0 0' }}>
                 <a className="link" href={`https://wa.me/?text=${whatsapp}`} target="_blank" rel="noreferrer">
-                  Send these questions on WhatsApp
+                  Send these questions on WhatsApp <span className="arrow">↗</span>
                 </a>
               </p>
             </div>
