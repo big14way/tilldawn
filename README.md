@@ -26,7 +26,7 @@ On your own machine, without a key (Node 24 or newer, no install step):
 
 ```sh
 git clone https://github.com/big14way/tilldawn && cd tilldawn
-npm test        # 41 tests pass: simulator, readers, appliance table, the Jiji fetcher, the builder's own wall
+npm test        # 45 tests pass: simulator, readers, appliance table, the Jiji fetcher, the builder's own wall, the stored-readings fallback, the reader-error helper
 ```
 
 Optional, with a Nexus API key:
@@ -82,7 +82,7 @@ I have a 4.2 kVA SAKO inverter and one 25.6 V, 100 Ah lithium battery (2.56 kWh)
 | 70 ads read in 31 s, six requests at a time | My laptop against the Nexus API, 19 Dec 2026 | `data/market.json` (`summary`, and `model` and `ms` on each ad) |
 | Models that served the reads: `deepseek-v4p1-flash-1214-ultrafast`, `glm-5p3`, `glm-5p3-flash` | Chosen by Nexus `auto`; the code never names a model | `core/nexus.ts`; the model name is shown on the page after every read |
 | Reader correct on 5 ads with a separate answer key | My laptop, twice | `data/reader-check.json` (expected answers and the reader's output; sellers' text left out) |
-| Simulator, appliance table, readers, Jiji fetcher | Anywhere, no key | `npm test` (41 tests; reader tests use canned replies) |
+| Simulator, appliance table, readers, Jiji fetcher | Anywhere, no key | `npm test` (45 tests; reader tests use canned replies) |
 | Pasted text and household description read live | Vercel, production | Steps 2 to 4 above |
 | Twelve ads read live with a timer | Vercel, production | Step 5 above; 5.6 s when I ran it on 19 Dec |
 | The builder's own wall | My house; simulator on my laptop | Section above and its test |
@@ -90,6 +90,7 @@ I have a 4.2 kVA SAKO inverter and one 25.6 V, 100 Ah lithium battery (2.56 kWh)
 ## Limits and what is not done
 
 - Jiji.ng refuses requests from Vercel's servers (HTTP 403). On the live site, a link to one of the 70 listed ads, and the live read of twelve, use the text the server kept from 18 Dec 2026, and the page says so. A link to any other Jiji ad is refused with a message asking for the text to be pasted. On your own machine every ad is fetched fresh.
+- When Fireworks Nexus cannot be reached from the live site (for example when the API key has ended), a link to one of the 70 listed ads, and the live read of twelve, show the reading Nexus gave on 19 Dec 2026, and the page says so on that answer. Pasted text and the "your own house" box need the reader and show a plain "cannot be reached" message. The stored readings are kept on the server and are not in this repository, same as the saved ad text.
 - The simulator is a model of an average night, not a guarantee. Battery age, heat, a cloudy week and how appliances are really used all move the result. The page says to treat the time as a question for the installer.
 - The appliance table is one set of typical Nigerian household figures. A buyer who states watts or hours overrides it.
 - One real system has been compared with the prediction, with a six-bar meter. No independent households have used it yet.
@@ -102,7 +103,7 @@ I have a 4.2 kVA SAKO inverter and one 25.6 V, 100 Ah lithium battery (2.56 kWh)
 |---|---|
 | "Build a new project with Fireworks Nexus during the event." | First commit 17 Dec 2026, 23:19 UTC; history in this repo. |
 | "Show a working example that solves a concrete problem for a specific user." | The live site; "Try it" above. The user is a Nigerian household comparing solar quotes. |
-| "Connect your coding agent to Fireworks Nexus." | Done on 19 Dec for the last three code commits; before that the coding agent was not on Nexus. See "Disclosures". |
+| "Connect your coding agent to Fireworks Nexus." | Done on 19 Dec; every commit from `8bea63d` onwards except the README note `b3e23d9` was made with the coding agent on Nexus; before that it was not. See "Disclosures". |
 | "Every project must demonstrate use of Nexus for meaningful work on the submitted project." | "What Nexus does here" below; `core/nexus.ts`, `core/read.ts`, `core/household.ts`, `scripts/measure.ts`. |
 | "Show what you built, what happens when you run it, and any limits a judge should know about." | "Try it", "What ran where", "Limits and what is not done". |
 | "Identify substantial prior work and credit third-party contributions." | "Disclosures" below. No prior work. |
@@ -130,11 +131,11 @@ Without Nexus there is no reader, so there is nothing for the simulator to run. 
 - `core/loads.ts`: the table that turns "1.5 hp air conditioner" or "small freezer" into watts, hours of use and start-up surge.
 - `core/judge.ts`: runs a reading through the table and the simulator.
 - `scripts/collect_ads.py`, `scripts/measure.ts`: collect the public ads, read them all, write `data/market.json`.
-- `app/`, `components/`, `lib/`: the web page and its three API routes (Next.js).
+- `app/`, `components/`, `lib/`: the web page and its three API routes (Next.js). `lib/stored.ts` holds the stored readings and `lib/reader.ts` tells a reader failure apart from other errors.
 
 ## Disclosures
 
-- **AI assistance and the coding agent.** Most of the code and this README were written by Claude Code, an AI coding agent, working to my direction. For most of the build week it ran on Anthropic's own model and was not connected to Nexus. On 19 Dec I connected Claude Code to Nexus with the Nexus CLI, with Nexus Auto limited to Fireworks-hosted open models (`nexus auto --providers fireworks`). Three commits were made that way: `8bea63d` (tests for `lib/jiji.ts`), `efd4087` and `d14a7cd` (the "Send these questions on WhatsApp" link). Everything else in the history was written on Anthropic's model. Inside the product and in the measurement, all model work is done by Nexus, as described above.
+- **AI assistance and the coding agent.** Most of the code and this README were written by Claude Code, an AI coding agent, working to my direction. For most of the build week it ran on Anthropic's own model and was not connected to Nexus. On 19 Dec I connected Claude Code to Nexus with the Nexus CLI, with Nexus Auto limited to Fireworks-hosted open models (`nexus auto --providers fireworks`). Six commits were made that way on 19 Dec: `8bea63d` (tests for `lib/jiji.ts`), `efd4087` and `d14a7cd` (the "Send these questions on WhatsApp" link), `eedee1e` (the ad tables as stacked cards on phones), `fa6df52` (stored readings when the reader cannot be reached), and `e445870` (plain wording for stored rows and reader errors). This README update is a seventh commit made the same way. Everything else in the history was written on Anthropic's model. Inside the product and in the measurement, all model work is done by Nexus, as described above.
 - **Prior work.** None. Everything here was written during the build week.
 - **Data.** The 70 ads are public listings on Jiji.ng, collected on 18 Dec 2026. This repo holds links and the figures extracted from them, not the sellers' text.
 - **Design.** The page layout follows Helioworks, a free Framer template. It was rebuilt from scratch; none of the template's files, images or text are used. The house illustrations are drawn in code for this project, and the photo of the battery and inverter is my own.
