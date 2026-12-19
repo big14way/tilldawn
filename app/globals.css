@@ -304,12 +304,16 @@ a {
   .story .copy { width: auto; }
   .split { grid-template-columns: 1fr; }
   .split .photo { position: relative; top: 0; aspect-ratio: 4 / 3; }
-  .foot .art { left: 20%; opacity: 0.9; }
-  .foot .meta { max-width: 62%; }
+  .foot { min-height: 0; }
+  .foot .copy { min-height: 0; gap: 28px; padding-bottom: 24px; }
+  .foot .art { position: relative; left: auto; height: 62vw; clip-path: polygon(0 34%, 62% 0, 100% 0, 100% 100%, 0 100%); }
+  .foot .meta { max-width: 100%; }
   .specs { grid-template-columns: 1fr 1fr; }
   .nav .links .hide-sm { display: none; }
   .tbl .hide-sm { display: none; }
 }
+
+a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
