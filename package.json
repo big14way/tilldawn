@@ -8,7 +8,7 @@
     "dev": "next dev -p 4317",
     "build": "next build",
     "start": "next start -p 4317",
-    "test": "node --test core/",
+    "test": "node --test core/ lib/",
     "measure": "node --env-file=.env scripts/measure.ts"
   },
   "dependencies": {
