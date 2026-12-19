@@ -2,7 +2,40 @@
 
 Tilldawn reads a Nigerian solar installer's ad or quote, flags missing or conflicting specs, and simulates the appliances it promises hour by hour on its own battery, to show a household when the power will go off at night.
 
-Built during the Fireworks Ultra-fast Buildathon (14–20 Dec 2026). Work in progress.
+- **Live:** https://tilldawn.vercel.app (no account, no wallet, no key needed)
+- **Evidence:** 70 public ads read through Fireworks Nexus in 31 seconds; of the 28 that give enough to judge, 21 go off before 6 a.m. on the appliances their own ad promises. Every reading is in [`data/market.json`](data/market.json).
+- **Demo video:** to be added before submission.
+
+Built for the Fireworks Ultra-fast Buildathon (14–20 Dec 2026), Indie track, Nexus Auto with open-weight models only. First commit: 17 Dec 2026, 23:19 UTC.
+
+## What is different
+
+A solar sizing calculator asks the buyer to type an inverter size, a battery size and a load list into a form. A buyer who could do that would not need help. Tilldawn starts from what the buyer actually has, the seller's own wording ("5kva inverter, 2 units of 220ah tubular battery, will power AC and freezer, 24 hours light"), and from the household's own words, Pidgin included. A model turns both into numbers, code checks those numbers against each other, and a simulator with no model in it runs the night.
+
+## Try it
+
+On the live site, nothing to install:
+
+1. Open https://tilldawn.vercel.app and scroll to **Your quote, checked.** Before you paste anything it shows an example night: the chart goes dark at 3 a.m. and the headline reads "Off at 3 a.m."
+2. Click **An example quote**. In a few seconds you should see which model read it and at what speed, the flags (six 450 W panels make 2,700 W but the text says 3 kW; the battery is given in amp-hours with no voltage), and the verdict "Can't tell", because the battery size cannot be worked out from the text.
+3. Click **The builder's own wall**. You should see 4.2 kVA, 2.56 kWh lithium and one flag: the panel wattage is missing.
+4. Under **Your own house**, type `2 fans all night, small freezer, TV till 11, 5 bulbs` and click **Run my house on it**. The chart and the time the power goes off change, and the list under it shows the cheapest of the 70 real ads that would last the night with those appliances.
+5. Scroll to **Read a dozen of them again, live** and click **Read 12 ads now**. Twelve rows appear in about 6 to 10 seconds, each with the model that served it, its speed, and the verdict.
+
+On your own machine, without a key (Node 24 or newer, no install step):
+
+```sh
+git clone https://github.com/big14way/tilldawn && cd tilldawn
+npm test        # 38 tests pass: simulator, readers, appliance table, the builder's own wall
+```
+
+Optional, with a Nexus API key:
+
+```sh
+pnpm install
+cp .env.example .env    # put the key in FIREWORKS_API_KEY
+pnpm dev                # http://localhost:4317
+```
 
 ## What 70 public ads say (19 Dec 2026)
 
@@ -23,36 +56,76 @@ The links, the specs the model extracted, the flags and each verdict are in [`da
 How to read these numbers:
 
 - The verdicts rest on the assumptions in `core/loads.ts` and `DEFAULTS` in `core/sim.ts`, which lean towards the seller: an unstated count is 1, an air conditioner of unstated size is 1 hp and runs four hours of the night, a freezer draws 60 W on average, and daytime appliances run one at a time around midday.
-- The five ads in the answer key were checked by hand (all specs, appliances and flags right). The other 65 readings were spot-checked, not all verified.
+- Five ads were checked against an answer key worked out by hand: all 15 specs, 41 appliances and 4 flags came back right, twice. The other 65 readings were spot-checked, not all verified. The answer key quotes the sellers' text, so it is not in this repo.
 - Model replies vary a little between runs, so the flag counts move by a few from run to run.
 
-## What exists so far
+## One real system: the builder's own
 
-- `core/sim.ts`: the simulator. It runs a household's appliances on a package (inverter, battery, panels) in 15-minute steps until the daily pattern repeats, then reports the 24 hours from 6 p.m.: when the power goes off, whether the inverter is overloaded, and whether the panels refill the battery. It makes no model calls; every assumption is a named value in `DEFAULTS`.
-- `core/sim.test.ts`: tests whose expected results were worked out by hand.
-- `core/read.ts`: the reader. It sends an ad or quote to Fireworks Nexus (`auto`) and gets back the inverter, battery, panels, promised appliances and flags as JSON, then checks the numbers in code: battery energy from volts × amp-hours × count, panel total from count × watts, and a flag for any figure a buyer needs that the text leaves out. It reports which model served the request and how long it took.
-- `core/loads.ts`: the table that turns a promised appliance ("1.5 hp air conditioner", "small freezer") into watts, hours of use and start-up surge.
-- `scripts/measure.ts`: reads every collected ad and writes `data/market.json`.
-- `scripts/collect_ads.py`: collects the public ads.
-- `core/household.ts`: reads a household's own description of its appliances, Pidgin included, into the same table.
-- `app/`: the web page. Paste an ad or a Jiji.ng link, see the flags, the model that read it and its speed, and the night hour by hour; describe your own house and see the cheapest of the 70 ads that lasts for it; or have twelve ads fetched and read again while a timer runs.
-- Tests for the readers and the table use canned replies, so they run without a key.
+I have a 4.2 kVA SAKO inverter and one 25.6 V, 100 Ah lithium battery (2.56 kWh) at home. From 8 p.m. I run 20 W bulbs and a fan in three rooms. Given that sentence, and taking five bulbs because I gave no count, Tilldawn puts the battery at 55% at 11 p.m. and 41% at midnight. My battery meter shows 3 bars of 6 when I switch off between 11 p.m. and midnight. A bar is about a sixth of the battery, so this is a rough agreement, not a measurement. Left on, Tilldawn says the same load would empty the battery at about 2:45 a.m. The arithmetic is a test in `core/loads.test.ts` ("the builder's own wall").
 
-```sh
-npm test   # needs Node 24 or newer, no install step
-node --env-file=.env scripts/measure.ts   # needs a Nexus API key in FIREWORKS_API_KEY and the collected ads
-```
+## What ran where
 
-```sh
-pnpm install
-cp .env.example .env   # put a Nexus API key in FIREWORKS_API_KEY
-pnpm dev               # http://localhost:4317
-```
+| Claim | Where it ran | Proof |
+|---|---|---|
+| 70 ads read in 31 s, six requests at a time | My laptop against the Nexus API, 19 Dec 2026 | `data/market.json` (`summary`, and `model` and `ms` on each ad) |
+| Models that served the reads: `deepseek-v4p1-flash-1214-ultrafast`, `glm-5p3`, `glm-5p3-flash` | Chosen by Nexus `auto`; the code never names a model | `core/nexus.ts`; the model name is shown on the page after every read |
+| Reader correct on 5 hand-checked ads | My laptop, twice | Counts above; the answer key is private because it quotes sellers |
+| Simulator, appliance table, readers | Anywhere, no key | `npm test` (38 tests; reader tests use canned replies) |
+| Pasted text and household description read live | Vercel, production | Steps 2 to 4 above |
+| Twelve ads read live with a timer | Vercel, production | Step 5 above; 5.6 s when I ran it on 19 Dec |
+| The builder's own wall | My house; simulator on my laptop | Section above and its test |
 
-## Not done yet
+## Limits and what is not done
 
-- A public deployment.
-- The demo video.
+- Jiji.ng refuses requests from Vercel's servers (HTTP 403). On the live site, a link to one of the 70 listed ads, and the live read of twelve, use the text the server kept from 18 Dec 2026, and the page says so. A link to any other Jiji ad is refused with a message asking for the text to be pasted. On your own machine every ad is fetched fresh.
+- The simulator is a model of an average night, not a guarantee. Battery age, heat, a cloudy week and how appliances are really used all move the result. The page says to treat the time as a question for the installer.
+- The appliance table is one set of typical Nigerian household figures. A buyer who states watts or hours overrides it.
+- One real system has been compared with the prediction, with a six-bar meter. No independent households have used it yet.
+- The demo video is not recorded yet.
+- The live site allows a limited number of reads per visitor every ten minutes.
+
+## How this meets the brief
+
+| The organisers ask for | Where it is met |
+|---|---|
+| "Build a new project with Fireworks Nexus during the event." | First commit 17 Dec 2026, 23:19 UTC; history in this repo. |
+| "Show a working example that solves a concrete problem for a specific user." | The live site; "Try it" above. The user is a Nigerian household comparing solar quotes. |
+| "Every project must demonstrate use of Nexus for meaningful work on the submitted project." | "What Nexus does here" below; `core/nexus.ts`, `core/read.ts`, `core/household.ts`, `scripts/measure.ts`. |
+| "Show what you built, what happens when you run it, and any limits a judge should know about." | "Try it", "What ran where", "Limits and what is not done". |
+| "Identify substantial prior work and credit third-party contributions." | "Disclosures" below. No prior work. |
+| "Disclose material AI assistance." | "Disclosures" below. |
+| "Public GitHub repository." | This repo, MIT licence. |
+| "Show a real run, save the evidence, and distinguish measured results from estimates." | `data/market.json` is the saved run. Measured: read times, models, flags. Estimated: every running time, from the assumptions named above. |
+| User value (40%): a clear user, a quantified benefit, assumptions made clear | 21 of 28 judgeable ads would leave the buyer in the dark before 6 a.m.; the 70 packages are priced from ₦250,000 to ₦38 million. |
+| Technical execution (30%): works end to end, awareness of failure cases | Reader output is re-checked in code; unknown appliances are listed, not guessed; an empty model reply and a blocked fetch each give a plain message instead of a wrong answer. |
+| Documentation (5%): set up and reproduce | "Try it"; `.env.example`; Node 24 or newer; pnpm for the web app. |
+
+## What Nexus does here
+
+Every reading in this project is a Nexus call with the model set to `auto` and no closed-model key, so an open-weight model serves it.
+
+- **Reading an ad.** `core/read.ts` sends the seller's text and gets back the inverter, battery, panels, promised appliances and flags as JSON. This is the step a form cannot do: ads write "5kwh inverter" for a 5 kVA inverter, give a battery as "220ah × 2" with no voltage, or state one battery size in the title and another in the body.
+- **Reading a household.** `core/household.ts` turns "na 2 fan, small freezer and TV we dey use for night" into appliances with hours.
+- **Reading the market.** Seventy ads in 31 seconds is what makes the comparison possible: a buyer's own appliances are run against every package, and the cheapest that lasts is shown. On a slower model this would be a batch job; here twelve ads are read while the visitor watches.
+
+Without Nexus there is no reader, so there is nothing for the simulator to run. The simulator itself makes no model calls, so the same reading always gives the same night.
+
+## Layout of the code
+
+- `core/sim.ts`: the simulator. It runs appliances on a package (inverter, battery, panels) in 15-minute steps until the daily pattern repeats, then reports the 24 hours from 6 p.m. Every assumption is a named value in `DEFAULTS`.
+- `core/read.ts`, `core/household.ts`, `core/nexus.ts`: the two readers and the Nexus client. The client reports which model served each request and how fast.
+- `core/loads.ts`: the table that turns "1.5 hp air conditioner" or "small freezer" into watts, hours of use and start-up surge.
+- `core/judge.ts`: runs a reading through the table and the simulator.
+- `scripts/collect_ads.py`, `scripts/measure.ts`: collect the public ads, read them all, write `data/market.json`.
+- `app/`, `components/`, `lib/`: the web page and its three API routes (Next.js).
+
+## Disclosures
+
+- **AI assistance.** Most of the code and this README were written by Claude Code, an AI coding agent, working to my direction and running on Anthropic's own model. That coding agent was not connected to Nexus. Nexus does the model work inside the product and in the measurement, as described above.
+- **Prior work.** None. Everything here was written during the build week.
+- **Data.** The 70 ads are public listings on Jiji.ng, collected on 18 Dec 2026. This repo holds links and the figures extracted from them, not the sellers' text.
+- **Design.** The page layout follows Helioworks, a free Framer template. It was rebuilt from scratch; none of the template's files, images or text are used. The house illustrations are drawn in code for this project.
+- **Fonts.** Anton and Hanken Grotesk, both under the SIL Open Font Licence.
 
 ## Licence
 

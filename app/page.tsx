@@ -76,7 +76,7 @@ export default function Page() {
         <Reveal as="section" className="split" id="wall">
           <div className="photo"><Scene phase="dawn" lit={false} /></div>
           <div>
-            <Letters lines={['On my', 'own wall.']} className="col" />
+            <Letters lines={['My own', 'wall.']} className="col" />
             <div className="items">
               <div className="item rise">
                 <h3 className="t-h3">2.56 kWh on the label</h3>
@@ -84,7 +84,7 @@ export default function Page() {
               </div>
               <div className="item rise" style={{ ['--d' as string]: '80ms' }}>
                 <h3 className="t-h3">Half gone by midnight</h3>
-                <p>From 8 p.m. I run 20 W bulbs and a fan in three rooms. Given that in my own words, Tilldawn puts the battery at 55% at 11 p.m. and 41% at midnight. My battery meter shows 3 bars of 6 when I switch off, between 11 and 12. Each bar is about a sixth, so that is as close as the meter can say.</p>
+                <p>From 8 p.m. I run 20 W bulbs and a fan in three rooms. Given that in my own words, and taking five bulbs because I gave no count, Tilldawn puts the battery at 55% at 11 p.m. and 41% at midnight. My battery meter shows 3 bars of 6 when I switch off, between 11 and 12. Each bar is about a sixth, so that is as close as the meter can say.</p>
               </div>
               <div className="item rise" style={{ ['--d' as string]: '160ms' }}>
                 <h3 className="t-h3">Why I switch it off</h3>

@@ -146,7 +146,7 @@ export function Tool() {
               <div className="chips">
                 <button className="chip" onClick={() => pick(EXAMPLE_QUOTE)}>An example quote</button>
                 {liveAds.map((url, i) => (
-                  <button className="chip" key={url} onClick={() => pick(url)}>Live Jiji ad {i + 1}</button>
+                  <button className="chip" key={url} onClick={() => pick(url)}>Real Jiji ad {i + 1}</button>
                 ))}
                 <button className="chip" onClick={() => pick(OWN_WALL)}>The builder’s own wall</button>
               </div>
