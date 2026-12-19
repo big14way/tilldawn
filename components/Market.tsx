@@ -128,22 +128,22 @@ export function Market() {
       </div>
 
       {live && live.length > 0 && (
-        <div className="tblwrap"><table className="tbl">
+        <div className="tblwrap"><table className="tbl tbl-live">
           <thead><tr><th>At</th><th>Model</th><th className="hide-sm">Speed</th><th>Package</th><th>Night</th><th className="n">Flags</th><th className="n">Price</th></tr></thead>
           <tbody>
             {live.map((r) => (
               <tr key={r.url} className="new">
-                <td className="n" style={{ textAlign: 'left' }}>{(r.atMs / 1000).toFixed(1)} s</td>
+                <td className="n c-at" data-label="at" style={{ textAlign: 'left' }}>{(r.atMs / 1000).toFixed(1)} s</td>
                 {r.error ? (
                   <td colSpan={6}>{r.error} <a className="chip" href={r.url} target="_blank" rel="noreferrer">ad ↗</a></td>
                 ) : (
                   <>
-                    <td>{r.model}</td>
-                    <td className="hide-sm">{r.tokensPerSecond ? `${r.tokensPerSecond} tok/s` : '–'}</td>
-                    <td>{[r.inverter ?? 'inverter ?', r.batteryKwh != null ? kwh(r.batteryKwh) : 'battery size ?', r.panelsW ? `${r.panelsW.toLocaleString()} W` : 'panels ?'].join(' · ')} <a className="chip" href={r.url} target="_blank" rel="noreferrer">ad ↗</a></td>
-                    <td>{verdictPill(r.verdict, r.offAt, r.offBeforeDawn)}</td>
-                    <td className="n">{r.flags}</td>
-                    <td className="n">{naira(r.priceNgn ?? null)}</td>
+                    <td className="c-model" data-label="model">{r.model}</td>
+                    <td className="hide-sm c-speed" data-label="speed">{r.tokensPerSecond ? `${r.tokensPerSecond} tok/s` : '–'}</td>
+                    <td className="c-pkg" data-label="package">{[r.inverter ?? 'inverter ?', r.batteryKwh != null ? kwh(r.batteryKwh) : 'battery size ?', r.panelsW ? `${r.panelsW.toLocaleString()} W` : 'panels ?'].join(' · ')} <a className="chip" href={r.url} target="_blank" rel="noreferrer">ad ↗</a></td>
+                    <td className="c-verdict">{verdictPill(r.verdict, r.offAt, r.offBeforeDawn)}</td>
+                    <td className="n c-flags" data-label="flags">{r.flags}</td>
+                    <td className="n c-price" data-label="price">{naira(r.priceNgn ?? null)}</td>
                   </>
                 )}
               </tr>
@@ -160,20 +160,20 @@ export function Market() {
           ))}
         </div>
       </div>
-      <div className="tblwrap"><table className="tbl">
+      <div className="tblwrap"><table className="tbl tbl-ads">
         <thead><tr><th className="n" style={{ textAlign: 'left' }}>Price</th><th className="hide-sm">Place</th><th>Package, as the model read it</th><th>On its own promised appliances</th><th className="n hide-sm">Flags</th><th /></tr></thead>
         <tbody>
           {shown.map((a) => (
             <tr key={a.url}>
-              <td className="n" style={{ textAlign: 'left' }}><b>{naira(a.priceNgn)}</b></td>
-              <td className="hide-sm">{a.place}</td>
-              <td>{pkg(a)}</td>
-              <td>
+              <td className="n c-price" data-label="price" style={{ textAlign: 'left' }}><b>{naira(a.priceNgn)}</b></td>
+              <td className="hide-sm c-place" data-label="place">{a.place}</td>
+              <td className="c-pkg" data-label="package">{pkg(a)}</td>
+              <td className="c-verdict">
                 {verdictPill(a.result?.verdict, a.result?.offAt, a.result?.offBeforeDawn)}
                 {a.result?.offBeforeDawn && a.withoutAirConditioner && !a.withoutAirConditioner.offBeforeDawn ? <span className="t-note" style={{ marginLeft: '0.6em', opacity: 0.75 }}>lasts without the AC</span> : null}
               </td>
-              <td className="n hide-sm">{a.flags.length}</td>
-              <td className="n"><a className="chip" href={a.url} target="_blank" rel="noreferrer">Open ↗</a></td>
+              <td className="n hide-sm c-flags" data-label="flags">{a.flags.length}</td>
+              <td className="n c-link"><a className="chip" href={a.url} target="_blank" rel="noreferrer">Open ↗</a></td>
             </tr>
           ))}
         </tbody>
