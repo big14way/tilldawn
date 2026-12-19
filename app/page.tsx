@@ -74,7 +74,7 @@ export default function Page() {
         <Market />
 
         <Reveal as="section" className="split" id="wall">
-          <div className="photo"><Scene phase="dawn" lit={false} /></div>
+          <div className="photo"><img src="/photos/own-wall.webp" alt="A wall-mounted lithium battery labelled 25.6 V 100 Ah 2.56 kWh beside a SAKO 4200 VA inverter" width={1314} height={1650} loading="lazy" style={{ objectPosition: '50% 40%' }} /></div>
           <div>
             <Letters lines={['My own', 'wall.']} className="col" />
             <div className="items">
@@ -84,11 +84,11 @@ export default function Page() {
               </div>
               <div className="item rise" style={{ ['--d' as string]: '80ms' }}>
                 <h3 className="t-h3">Half gone by midnight</h3>
-                <p>From 8 p.m. I run 20 W bulbs and a fan in three rooms. Given that in my own words, and taking five bulbs because I gave no count, Tilldawn puts the battery at 55% at 11 p.m. and 41% at midnight. My battery meter shows 3 bars of 6 when I switch off, between 11 and 12. Each bar is about a sixth, so that is as close as the meter can say.</p>
+                <p>From 8 p.m. I run four 20 W bulbs and a fan in three rooms. Given that, Tilldawn puts the battery at 58% at 11 p.m. and 45% at midnight, or 52% and 36% on the nights a small fridge is on too. My battery meter shows 3 bars of 6 when I switch off, between 11 and 12. Each bar is about a sixth, so that is as close as the meter can say.</p>
               </div>
               <div className="item rise" style={{ ['--d' as string]: '160ms' }}>
                 <h3 className="t-h3">Why I switch it off</h3>
-                <p>Left on, the same bulbs and fans would empty the battery at about 2:45 a.m. So I turn the inverter off around midnight and back on at 6. The arithmetic behind these three numbers is a test in the repository.</p>
+                <p>Left on, the same bulbs and fans would empty the battery at about 3:15 a.m. So I turn the inverter off around midnight and back on at 6. The arithmetic behind these three numbers is a test in the repository.</p>
               </div>
             </div>
           </div>

@@ -96,21 +96,21 @@ test('ad A from the gate test: 5 kWh lithium with a 1 hp air conditioner runs ou
   assert.equal(simulate(system, withoutAirConditioners(loads)).verdict, 'lasts');
 });
 
-test('the builder\'s own wall: bulbs and fans in three rooms from 8 p.m. on one 2.56 kWh lithium battery', () => {
+test('the builder\'s own wall: four bulbs and fans in three rooms from 8 p.m. on one 2.56 kWh lithium battery', () => {
   // SAKO 4200 VA inverter (3.36 kW) and one 25.6 V 100 Ah LiFePO4 battery, full when switched on.
   const system = { inverterKw: 3.36, batteryKwh: 2.56, chemistry: 'lithium' as const, panelsW: 0 };
   const evening = [
-    { name: 'light', count: 1, size: null, watts: 20, from: 20, to: 0 },
+    { name: 'light', count: 4, size: null, watts: 20, from: 20, to: 0 },
     { name: 'fan', count: 3, size: null, from: 20, to: 0 },
   ];
-  // 5 bulbs x 20 W + 3 fans x 55 W = 265 W at the wall, 265 / 0.9 + 30 = 324 W from the battery,
+  // 4 bulbs x 20 W + 3 fans x 55 W = 245 W at the wall, 245 / 0.9 + 30 = 302 W from the battery,
   // plus 30 W of inverter idle from 6 p.m. to 8 p.m.
   const r = simulate(system, loadsFor(evening).loads, { startFull: true });
   const left = (hour: number) => Math.round((r.hours.find((h) => h.hour === hour)!.batteryKwh / r.usableKwh!) * 100);
-  assert.equal(left(22), 55); // at 11 p.m.
-  assert.equal(left(23), 41); // at midnight
+  assert.equal(left(22), 58); // at 11 p.m.
+  assert.equal(left(23), 45); // at midnight
   assert.equal(r.verdict, 'lasts');
   // Left on until morning, the same load empties the battery in the small hours.
   const allNight = evening.map((a) => ({ ...a, to: 6 }));
-  assert.equal(simulate(system, loadsFor(allNight).loads, { startFull: true }).offAt, '02:45');
+  assert.equal(simulate(system, loadsFor(allNight).loads, { startFull: true }).offAt, '03:15');
 });

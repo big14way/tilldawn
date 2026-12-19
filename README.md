@@ -73,7 +73,7 @@ How to read these numbers:
 
 ## One real system: the builder's own
 
-I have a 4.2 kVA SAKO inverter and one 25.6 V, 100 Ah lithium battery (2.56 kWh) at home. From 8 p.m. I run 20 W bulbs and a fan in three rooms. Given that sentence, and taking five bulbs because I gave no count, Tilldawn puts the battery at 55% at 11 p.m. and 41% at midnight. My battery meter shows 3 bars of 6 when I switch off between 11 p.m. and midnight. A bar is about a sixth of the battery, so this is a rough agreement, not a measurement. Left on, Tilldawn says the same load would empty the battery at about 2:45 a.m. The arithmetic is a test in `core/loads.test.ts` ("the builder's own wall").
+I have a 4.2 kVA SAKO inverter and one 25.6 V, 100 Ah lithium battery (2.56 kWh) at home. From 8 p.m. I run four 20 W bulbs and a fan in three rooms. Given that, Tilldawn puts the battery at 58% at 11 p.m. and 45% at midnight (52% and 36% on the nights a small fridge is on too). My battery meter shows 3 bars of 6 when I switch off between 11 p.m. and midnight. A bar is about a sixth of the battery, so this is a rough agreement, not a measurement. Left on, Tilldawn says the same load would empty the battery at about 3:15 a.m. The arithmetic is a test in `core/loads.test.ts` ("the builder's own wall").
 
 ## What ran where
 
@@ -136,7 +136,7 @@ Without Nexus there is no reader, so there is nothing for the simulator to run. 
 - **AI assistance.** Most of the code and this README were written by Claude Code, an AI coding agent, working to my direction and running on Anthropic's own model. That coding agent was not connected to Nexus. Nexus does the model work inside the product and in the measurement, as described above.
 - **Prior work.** None. Everything here was written during the build week.
 - **Data.** The 70 ads are public listings on Jiji.ng, collected on 18 Dec 2026. This repo holds links and the figures extracted from them, not the sellers' text.
-- **Design.** The page layout follows Helioworks, a free Framer template. It was rebuilt from scratch; none of the template's files, images or text are used. The house illustrations are drawn in code for this project.
+- **Design.** The page layout follows Helioworks, a free Framer template. It was rebuilt from scratch; none of the template's files, images or text are used. The house illustrations are drawn in code for this project, and the photo of the battery and inverter is my own.
 - **Fonts.** Anton and Hanken Grotesk, both under the SIL Open Font Licence.
 
 ## Licence
