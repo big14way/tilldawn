@@ -133,6 +133,9 @@ export function Tool() {
 
   const flags = read?.flags ?? [];
   const r = read?.reading;
+  const whatsapp = encodeURIComponent(
+    ['Before I pay, please confirm:', ...flags.map((f, i) => `${i + 1}. ${f.note}`), big].join('\n'),
+  );
   return (
     <Reveal as="section" className="tool" id="check">
       <div className="grid">
@@ -223,6 +226,11 @@ export function Tool() {
                   <span>{f.note}{f.quote ? <> <q>{f.quote}</q></> : null}</span>
                 </div>
               ))}
+              <p style={{ margin: '1em 0 0' }}>
+                <a className="link" href={`https://wa.me/?text=${whatsapp}`} target="_blank" rel="noreferrer">
+                  Send these questions on WhatsApp
+                </a>
+              </p>
             </div>
           )}
           {read && flags.length === 0 && <p className="t-note" style={{ marginTop: '1.1em' }}><b>No flags.</b> The text states the inverter, the battery and the panels, and does not contradict itself.</p>}
