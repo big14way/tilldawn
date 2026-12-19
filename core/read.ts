@@ -2,6 +2,9 @@
 // The model reads the text; plain code then checks the numbers and adds its own flags.
 
 import { batteryKwhFrom, kvaToKw, type Chemistry, type System } from './sim.ts';
+import { ask, extractJson, type AskOptions, type CallInfo } from './nexus.ts';
+
+export { extractJson, type AskOptions, type CallInfo };
 
 export type FlagKind = 'unit' | 'contradiction' | 'missing' | 'other';
 export type FlagField = 'inverter' | 'battery' | 'panels' | 'appliances' | 'other';
@@ -31,19 +34,6 @@ export interface Reading {
   /** Promises about running time or charging time, kept in the seller's words. */
   claims: string[];
   flags: Flag[];
-}
-
-export interface CallInfo {
-  /** The model that served the request, as the API reports it. */
-  model: string;
-  ms: number;
-  promptTokens: number | null;
-  /** Tokens the model produced, reasoning included. */
-  completionTokens: number | null;
-  /** The part of those spent on reasoning before the answer, when the API reports it. */
-  reasoningTokens: number | null;
-  /** Completion tokens divided by the whole request time, so it is a floor on generation speed. */
-  tokensPerSecond: number | null;
 }
 
 export const PROMPT = `You read solar package ads and installer quotes written in Nigeria and return what they state as JSON.
@@ -89,15 +79,6 @@ const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 const obj = (v: unknown): Record<string, unknown> =>
   v !== null && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
 const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
-
-/** Finds the JSON object in a model reply, even with reasoning text or a code fence around it. */
-export function extractJson(reply: string): unknown {
-  const text = reply.replace(/<think>[\s\S]*?<\/think>/g, '');
-  const start = text.indexOf('{');
-  const end = text.lastIndexOf('}');
-  if (start === -1 || end <= start) throw new Error('The reply holds no JSON object.');
-  return JSON.parse(text.slice(start, end + 1));
-}
 
 /** Turns the model's JSON into a Reading, dropping anything that is not the expected type. */
 export function parseReading(reply: string): Reading {
@@ -220,70 +201,12 @@ export function toSystem(r: Reading): System {
   };
 }
 
-export interface ReadOptions {
-  apiKey: string;
-  /** OpenAI-compatible base URL. */
-  baseUrl?: string;
-  /** "auto" lets Fireworks Nexus pick the model for the request. */
-  model?: string;
-  fetch?: typeof fetch;
-}
-
 /** Sends one ad to the model and returns the reading, all flags, and what the call cost in time. */
 export async function readAd(
   text: string,
-  opts: ReadOptions,
+  opts: AskOptions,
 ): Promise<{ reading: Reading; flags: Flag[]; call: CallInfo; reply: string }> {
-  const doFetch = opts.fetch ?? fetch;
-  const url = `${opts.baseUrl ?? 'https://api.fireworks.ai/inference/v1'}/chat/completions`;
-  const body: Record<string, unknown> = {
-    model: opts.model ?? 'auto',
-    temperature: 0,
-    // Routed models may reason before they answer, and that reasoning counts against this limit.
-    max_tokens: 8000,
-    messages: [
-      { role: 'system', content: PROMPT },
-      { role: 'user', content: text },
-    ],
-    response_format: { type: 'json_object' },
-  };
-  const send = () =>
-    doFetch(url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${opts.apiKey}` },
-      body: JSON.stringify(body),
-    });
-
-  const started = performance.now();
-  let res = await send();
-  if (res.status === 400) {
-    // Not every routed model accepts response_format; the prompt alone still asks for JSON.
-    delete body.response_format;
-    res = await send();
-  }
-  if (!res.ok) throw new Error(`The model call failed with HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  const data = obj(await res.json());
-  const ms = Math.round(performance.now() - started);
-
-  const choice = obj(arr(data.choices)[0]);
-  const reply = str(obj(choice.message).content);
-  if (reply === '' && choice.finish_reason === 'length') {
-    throw new Error('The model used its whole token limit on reasoning and gave no answer.');
-  }
+  const { reply, call } = await ask(PROMPT, text, opts);
   const reading = parseReading(reply);
-  const usage = obj(data.usage);
-  const completionTokens = num(usage.completion_tokens);
-  return {
-    reading,
-    flags: [...reading.flags, ...check(reading)],
-    call: {
-      model: res.headers.get('x-firerouter-served-model') ?? str(data.model),
-      ms,
-      promptTokens: num(usage.prompt_tokens),
-      completionTokens,
-      reasoningTokens: num(obj(usage.completion_tokens_details).reasoning_tokens),
-      tokensPerSecond: completionTokens !== null && ms > 0 ? Math.round((completionTokens / ms) * 1000) : null,
-    },
-    reply,
-  };
+  return { reading, flags: [...reading.flags, ...check(reading)], call, reply };
 }

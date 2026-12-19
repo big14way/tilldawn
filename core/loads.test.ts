@@ -50,8 +50,22 @@ test('a wattage the seller states replaces the table figure', () => {
   assert.equal(loads[1].watts, 60);
 });
 
+test('stated hours replace the usual ones, and an off-table appliance needs a wattage', () => {
+  const { loads, unknown, offTable } = loadsFor([
+    { name: 'air conditioner', count: 1, size: '1 hp', from: 22, to: 5 },
+    { name: 'sewing machine', count: 2, size: null, watts: 100, from: 9, to: 17 },
+    { name: 'aquarium', count: 1, size: null },
+  ]);
+  assert.equal(loadAt(loads, 4), 750);
+  assert.equal(loadAt(loads, 21), 0);
+  assert.equal(loadAt(loads, 12), 200);
+  assert.deepEqual(offTable, ['sewing machine']);
+  assert.deepEqual(unknown, ['aquarium']);
+});
+
 test('names the table does not know are returned, not guessed', () => {
-  const { loads, unknown } = loadsFor([ap('fan'), ap('hair dryer salon chair')]);
+  const { loads, unknown, offTable } = loadsFor([ap('fan'), ap('hair dryer salon chair')]);
+  assert.deepEqual(offTable, []);
   assert.equal(loads.length, 1);
   assert.deepEqual(unknown, ['hair dryer salon chair']);
 });

@@ -10,6 +10,11 @@ export interface Appliance {
   count: number;
   /** A stated size such as "1.5 hp", or null. */
   size: string | null;
+  /** Running watts of one unit, when the person states them or the model estimates them for an appliance not in the table. */
+  watts?: number | null;
+  /** Hours of use on a 24-hour clock, when the person states them ("AC from 10 p.m. to 5 a.m." is from 22, to 5). */
+  from?: number | null;
+  to?: number | null;
 }
 
 interface Rule {
@@ -51,6 +56,7 @@ const RULES: Rule[] = [
   { match: /phone|charger|charging/, label: 'phone charger', watts: 10, ...EVENING },
   { match: /wi-?fi|router|modem/, label: 'router', watts: 15, ...ALL_DAY },
   { match: /cctv|camera/, label: 'CCTV', watts: 30, ...ALL_DAY },
+  { match: /\bpos\b/, label: 'POS machine', watts: 10, from: 9, to: 17 },
   { match: /desktop|computer|\bpc\b/, label: 'desktop computer', watts: 150, from: 9, to: 17 },
   { match: /printer|photocop|scanner/, label: 'printer', watts: 50, from: 10, to: 11 },
   { match: /washing machine|washer/, label: 'washing machine', watts: 500, from: 10, to: 11, surge: 2 },
@@ -87,36 +93,54 @@ function airConditioner(a: Appliance): Load {
   };
 }
 
-/** Loads for the appliances a seller lists, plus the names this table does not know. */
-export function loadsFor(appliances: Appliance[]): { loads: Load[]; unknown: string[] } {
+const hour = (v: number | null | undefined): number | null =>
+  typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 24 ? v % 24 : null;
+
+/**
+ * Loads for a list of appliances, plus the names that could not be turned into a load.
+ * An appliance the table does not know is used only when it comes with a wattage; it is then listed in `offTable`.
+ */
+export function loadsFor(appliances: Appliance[]): { loads: Load[]; unknown: string[]; offTable: string[] } {
   const loads: Load[] = [];
   const unknown: string[] = [];
+  const offTable: string[] = [];
   for (const a of appliances) {
     const name = a.name.toLowerCase();
     const count = Math.max(1, Math.round(a.count || 1));
+    const from = hour(a.from);
+    const to = hour(a.to);
+    const hours = from !== null && to !== null ? { from, to } : null;
+    const given = typeof a.watts === 'number' && a.watts > 0 ? a.watts : null;
+
     if (/air ?con|\bacs?\b|a\/c/.test(name)) {
-      loads.push(airConditioner({ ...a, count }));
+      const ac = airConditioner({ ...a, count });
+      loads.push({ ...ac, ...(hours ?? {}) });
       continue;
     }
     const rule = RULES.find((r) => r.match.test(name));
     if (!rule) {
-      unknown.push(a.name);
+      if (given === null) {
+        unknown.push(a.name);
+        continue;
+      }
+      offTable.push(a.name);
+      loads.push({ name: a.name, watts: given, count, ...(hours ?? EVENING) });
       continue;
     }
-    // A wattage the seller states for the appliance ("5 watts lighting point") replaces the table's figure.
+    // A wattage stated for the appliance ("5 watts lighting point") replaces the table's figure.
     const stated = /([\d.]+)\s*(?:w|watts?)\b/i.exec(`${a.size ?? ''} ${name}`);
     const watts = stated && Number(stated[1]) > 0 ? Number(stated[1]) : rule.watts;
     loads.push({
       name: rule.label,
       watts,
       count: rule.label === 'LED light' && count === 1 ? BULBS_WHEN_UNCOUNTED : count,
-      from: rule.from,
-      to: rule.to,
+      from: hours?.from ?? rule.from,
+      to: hours?.to ?? rule.to,
       ...(rule.duty ? { duty: rule.duty } : {}),
       ...(rule.surge ? { surgeW: watts * rule.surge } : {}),
     });
   }
-  return { loads, unknown };
+  return { loads, unknown, offTable };
 }
 
 /** The same loads with every air conditioner taken out, to show what the package does without one. */
