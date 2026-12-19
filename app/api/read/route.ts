@@ -1,0 +1,35 @@
+import { judgeReading } from '@/core/judge.ts';
+import { readAd } from '@/core/read.ts';
+import { fetchAd, isJijiAdUrl } from '@/lib/jiji.ts';
+import { allow, apiKey } from '@/lib/limit.ts';
+
+export const runtime = 'nodejs';
+export const maxDuration = 60;
+
+const MAX_CHARS = 6000;
+
+/** Reads one ad or quote (pasted text, or a link to a Jiji.ng ad) and runs it on its own promised appliances. */
+export async function POST(request: Request) {
+  if (!allow(request, 40)) return Response.json({ error: 'Too many requests. Try again in a few minutes.' }, { status: 429 });
+  let input = '';
+  try {
+    input = String((await request.json()).text ?? '').trim();
+  } catch {
+    return Response.json({ error: 'Send JSON with a "text" field.' }, { status: 400 });
+  }
+  if (input.length < 20) return Response.json({ error: 'Paste the ad or quote text, or a link to a Jiji.ng ad.' }, { status: 400 });
+
+  try {
+    let text = input;
+    let source: { url: string; title: string; priceNgn: number | null; place: string | null } | null = null;
+    if (isJijiAdUrl(input)) {
+      const ad = await fetchAd(input);
+      text = `${ad.title}. ${ad.text}`;
+      source = { url: ad.url, title: ad.title, priceNgn: ad.priceNgn, place: ad.place };
+    }
+    const { reading, flags, call } = await readAd(text.slice(0, MAX_CHARS), { apiKey: apiKey() });
+    return Response.json({ source, reading, flags, call, ...judgeReading(reading) });
+  } catch (err) {
+    return Response.json({ error: (err as Error).message }, { status: 502 });
+  }
+}
