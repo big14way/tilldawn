@@ -38,7 +38,10 @@ export interface CallInfo {
   model: string;
   ms: number;
   promptTokens: number | null;
+  /** Tokens the model produced, reasoning included. */
   completionTokens: number | null;
+  /** The part of those spent on reasoning before the answer, when the API reports it. */
+  reasoningTokens: number | null;
   /** Completion tokens divided by the whole request time, so it is a floor on generation speed. */
   tokensPerSecond: number | null;
 }
@@ -62,8 +65,9 @@ Return one JSON object, with no text around it, in exactly this shape:
 Rules:
 - inverter: the continuous rating of the inverter. It is a power rating, in kVA or kW. If the seller writes it
   with an energy unit (kWh), keep the number, set unit to "kW" and raise a "unit" flag.
-- battery: "kwh" only when the text gives energy in kWh. "volts", "ah" and "count" are for one battery unit and
-  the number of units, only when stated. Do not work out kWh yourself. A system voltage written next to the
+- battery: "kwh", "volts" and "ah" describe ONE battery unit, and "count" is the number of units
+  ("10kWh battery x2" is kwh 10, count 2). When the text gives only a total for the whole bank, put the total
+  in "kwh" and set "count" to 1. Fill "kwh" only when the text gives energy in kWh; do not work it out yourself. A system voltage written next to the
   inverter (for example "5kVA 48V inverter") is not a battery voltage.
   Tubular, gel, AGM and deep-cycle batteries are "lead-acid". LiFePO4 and lithium are "lithium".
 - panels: number of panels and watts of one panel. "total_w" only when the text states a total.
@@ -148,12 +152,22 @@ export function parseReading(reply: string): Reading {
   };
 }
 
-/** Battery energy in kWh: the stated figure, or volts x amp-hours x count when all three are given. */
+/** Battery energy in kWh for the whole bank: stated kWh x count, or volts x amp-hours x count. */
 export function batteryKwh(r: Reading): number | null {
-  if (r.battery.kwh !== null) return r.battery.kwh;
-  const { volts, ah, count } = r.battery;
+  const { kwh, volts, ah, count } = r.battery;
+  if (kwh !== null) return kwh * (count ?? 1);
   if (volts !== null && ah !== null) return batteryKwhFrom(volts, ah, count ?? 1);
   return null;
+}
+
+/**
+ * The battery type, and whether it had to be assumed. When the seller does not say, 12 V blocks are taken
+ * as lead-acid, which is what they are in this market; anything else is taken as lithium, the kinder guess.
+ */
+export function chemistryOf(r: Reading): { chemistry: Chemistry; assumed: boolean } {
+  if (r.battery.chemistry !== null) return { chemistry: r.battery.chemistry, assumed: false };
+  const twelveVoltBlocks = r.battery.volts !== null && r.battery.volts <= 12;
+  return { chemistry: twelveVoltBlocks ? 'lead-acid' : 'lithium', assumed: true };
 }
 
 /** Total panel watts: count x watts of one panel, or the stated total when the parts are missing. */
@@ -195,13 +209,13 @@ export function check(r: Reading): Flag[] {
   return flags;
 }
 
-/** The package as the simulator takes it. Lead-acid is assumed when the chemistry is not stated. */
+/** The package as the simulator takes it. */
 export function toSystem(r: Reading): System {
   const { value, unit } = r.inverter;
   return {
     inverterKw: value === null ? null : unit === 'kW' ? value : kvaToKw(value),
     batteryKwh: batteryKwh(r),
-    chemistry: r.battery.chemistry ?? 'lead-acid',
+    chemistry: chemistryOf(r).chemistry,
     panelsW: panelsW(r) ?? 0,
   };
 }
@@ -225,7 +239,8 @@ export async function readAd(
   const body: Record<string, unknown> = {
     model: opts.model ?? 'auto',
     temperature: 0,
-    max_tokens: 2000,
+    // Routed models may reason before they answer, and that reasoning counts against this limit.
+    max_tokens: 8000,
     messages: [
       { role: 'system', content: PROMPT },
       { role: 'user', content: text },
@@ -250,7 +265,11 @@ export async function readAd(
   const data = obj(await res.json());
   const ms = Math.round(performance.now() - started);
 
-  const reply = str(obj(obj(arr(data.choices)[0]).message).content);
+  const choice = obj(arr(data.choices)[0]);
+  const reply = str(obj(choice.message).content);
+  if (reply === '' && choice.finish_reason === 'length') {
+    throw new Error('The model used its whole token limit on reasoning and gave no answer.');
+  }
   const reading = parseReading(reply);
   const usage = obj(data.usage);
   const completionTokens = num(usage.completion_tokens);
@@ -262,6 +281,7 @@ export async function readAd(
       ms,
       promptTokens: num(usage.prompt_tokens),
       completionTokens,
+      reasoningTokens: num(obj(usage.completion_tokens_details).reasoning_tokens),
       tokensPerSecond: completionTokens !== null && ms > 0 ? Math.round((completionTokens / ms) * 1000) : null,
     },
     reply,

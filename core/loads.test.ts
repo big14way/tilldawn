@@ -43,6 +43,13 @@ test('"lights" with no count stands for five bulbs; a stated count is kept', () 
   assert.equal(loadAt(loadsFor([ap('light')]).loads, 2), 0);
 });
 
+test('a wattage the seller states replaces the table figure', () => {
+  const { loads } = loadsFor([ap('lighting point', 50, '5 watts'), ap('60w standing fan')]);
+  assert.equal(loads[0].watts, 5);
+  assert.equal(loads[0].count, 50);
+  assert.equal(loads[1].watts, 60);
+});
+
 test('names the table does not know are returned, not guessed', () => {
   const { loads, unknown } = loadsFor([ap('fan'), ap('hair dryer salon chair')]);
   assert.equal(loads.length, 1);

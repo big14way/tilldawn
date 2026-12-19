@@ -103,14 +103,17 @@ export function loadsFor(appliances: Appliance[]): { loads: Load[]; unknown: str
       unknown.push(a.name);
       continue;
     }
+    // A wattage the seller states for the appliance ("5 watts lighting point") replaces the table's figure.
+    const stated = /([\d.]+)\s*(?:w|watts?)\b/i.exec(`${a.size ?? ''} ${name}`);
+    const watts = stated && Number(stated[1]) > 0 ? Number(stated[1]) : rule.watts;
     loads.push({
       name: rule.label,
-      watts: rule.watts,
+      watts,
       count: rule.label === 'LED light' && count === 1 ? BULBS_WHEN_UNCOUNTED : count,
       from: rule.from,
       to: rule.to,
       ...(rule.duty ? { duty: rule.duty } : {}),
-      ...(rule.surge ? { surgeW: rule.watts * rule.surge } : {}),
+      ...(rule.surge ? { surgeW: watts * rule.surge } : {}),
     });
   }
   return { loads, unknown };

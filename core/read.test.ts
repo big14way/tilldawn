@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { batteryKwh, check, extractJson, panelsW, parseReading, readAd, toSystem } from './read.ts';
+import { batteryKwh, check, chemistryOf, extractJson, panelsW, parseReading, readAd, toSystem } from './read.ts';
 
 const reply = (over: Record<string, unknown> = {}) =>
   JSON.stringify({
@@ -26,6 +26,22 @@ test('battery energy is volts x amp-hours x count when kWh is not stated', () =>
   assert.equal(batteryKwh(r), 10.56); // 12 V x 220 Ah x 4 = 10,560 Wh
   assert.equal(panelsW(r), 2800); // 8 x 350 W
   assert.deepEqual(check(r), []);
+});
+
+test('stated kWh is per unit: two 10 kWh batteries are 20 kWh', () => {
+  const two = parseReading(reply({ battery: { kwh: 10, volts: null, ah: null, count: 2, chemistry: 'lithium', as_written: '10kwh Lithium Ion Battery x2' } }));
+  assert.equal(batteryKwh(two), 20);
+  const one = parseReading(reply({ battery: { kwh: 5, volts: null, ah: null, count: null, chemistry: 'lithium', as_written: '5kwh lithium battery' } }));
+  assert.equal(batteryKwh(one), 5);
+});
+
+test('an unstated battery type is assumed: 12 V blocks lead-acid, anything else lithium', () => {
+  const bat = (b: Record<string, unknown>) =>
+    parseReading(reply({ battery: { kwh: null, volts: null, ah: null, count: null, chemistry: null, as_written: '', ...b } }));
+  assert.deepEqual(chemistryOf(bat({ volts: 12, ah: 200, count: 4 })), { chemistry: 'lead-acid', assumed: true });
+  assert.deepEqual(chemistryOf(bat({ volts: 48, ah: 200, count: 1 })), { chemistry: 'lithium', assumed: true });
+  assert.deepEqual(chemistryOf(bat({ kwh: 3.02 })), { chemistry: 'lithium', assumed: true });
+  assert.deepEqual(chemistryOf(parseReading(reply())), { chemistry: 'lead-acid', assumed: false });
 });
 
 test('toSystem converts kVA to kW and keeps a kW rating as it is', () => {
@@ -106,4 +122,13 @@ test('readAd sends the ad, retries without response_format on HTTP 400, and repo
   assert.equal(out.call.completionTokens, 240);
   assert.equal(out.reading.appliances.length, 2);
   assert.deepEqual(out.flags, []);
+});
+
+test('readAd says so when the model spends its whole limit on reasoning', async () => {
+  const fake = (async () =>
+    new Response(
+      JSON.stringify({ choices: [{ finish_reason: 'length', message: { content: '', reasoning_content: 'thinking…' } }] }),
+      { status: 200 },
+    )) as typeof fetch;
+  await assert.rejects(readAd('…', { apiKey: 'test', fetch: fake }), /token limit on reasoning/);
 });
